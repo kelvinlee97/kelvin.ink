@@ -98,12 +98,6 @@ p { margin: 0; text-wrap: pretty; }
   padding: 96px 0 104px;
   background: radial-gradient(800px 420px at 85% 10%, rgba(79, 240, 138, .09), transparent 60%);
 }
-.hero::before {
-  content: ''; position: absolute; inset: 0; pointer-events: none;
-  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
-  background-size: 48px 48px; opacity: .3;
-  mask-image: radial-gradient(ellipse at 75% 30%, #000 15%, transparent 65%);
-}
 .hero-grid { position: relative; display: grid; grid-template-columns: 1.1fr .9fr; gap: 64px; align-items: center; }
 .hero h1 { font-size: clamp(36px, 4.6vw, 60px); font-weight: 750; line-height: 1.1; letter-spacing: -0.035em; }
 .hl { color: var(--green); }
