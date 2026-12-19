@@ -7,7 +7,7 @@ interface Props {
   title?: string;
   description?: string;
   altHref: string; // 另一种语言的同一页面
-  current?: 'home' | 'blog';
+  current?: 'home';
 }
 const { lang, title, description, altHref, current } = Astro.props;
 const s = t[lang];
@@ -33,7 +33,6 @@ const altLang = lang === 'zh' ? 'en' : 'zh';
         <a class="logo" href={localePath(lang)}><span class="p">kelvin</span><span class="host">@ink</span>:~$</a>
         <nav>
           <a href={localePath(lang)} aria-current={current === 'home' ? 'page' : undefined}>{s.nav.home}</a>
-          <a href={localePath(lang, '/blog/')} aria-current={current === 'blog' ? 'page' : undefined}>{s.nav.blog}</a>
           <a href={WIKI_URL}>{s.nav.wiki}</a>
           <a class="lang" href={altHref} hreflang={t[altLang].htmlLang}>{s.langSwitch}</a>
         </nav>
