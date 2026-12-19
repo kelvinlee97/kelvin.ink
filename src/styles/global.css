@@ -83,7 +83,7 @@ p { margin: 0; text-wrap: pretty; }
   border: 1px solid var(--green);
   transition: transform .25s var(--ease), background .2s, box-shadow .25s var(--ease);
 }
-.btn:hover { background: #7af5a8; box-shadow: 0 8px 24px -10px rgba(79, 240, 138, .55); transform: translateY(-1px); }
+.btn:hover { background: #7af5a8; box-shadow: 0 6px 16px -8px rgba(0, 0, 0, .7); transform: translateY(-1px); }
 .btn:active { transform: translateY(0); box-shadow: none; }
 .btn-sm { min-height: 36px; padding: 6px 14px; font-size: 14px; }
 .btn-lg { min-height: 52px; padding: 14px 24px; font-size: 16px; }
@@ -144,7 +144,8 @@ a.card:hover .link { text-decoration: underline; }
 
 /* before / after */
 #pains .h2 { margin-bottom: 40px; }
-.ba { border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; background: var(--bg); }
+.ba { border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; background: var(--bg); padding: 8px; }
+.ba-row:last-child { border-radius: 0 0 10px 10px; overflow: hidden; }
 .ba-head, .ba-row { display: grid; grid-template-columns: 1.25fr 1fr; }
 .ba-head span { padding: 14px 24px; font-size: 13px; font-weight: 600; color: var(--dim); border-bottom: 1px solid var(--line); }
 .ba-head span + span { color: var(--green); border-left: 1px solid var(--line); }
