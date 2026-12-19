@@ -8,12 +8,11 @@ export const copy = {
     langSwitch: 'EN',
     nav: { services: '服务', work: '案例', process: '流程', faq: '常见问题', cta: 'WhatsApp 咨询' },
     hero: {
-      eyebrow: 'AI 自动化 · 马来西亚 / 新加坡',
       title: ['客户沟通和后台杂事，', '交给 AI。'],
       sub: '我为中小企业搭建接入 WhatsApp、Excel 和现有系统的 AI 助理：询价秒回、单据自动识别、流程自动运行。云和 DevOps 工程师出身，交付的是能稳定跑在生产环境的系统，不是演示。',
       primary: 'WhatsApp 免费咨询',
       secondary: '看真实案例',
-      trust: ['中文 / English 沟通', '接入你现有的工具', '按项目报价'],
+      trust: ['服务马来西亚 / 新加坡', '中文 / English 沟通', '按项目报价'],
       demoLabel: '示意：AI 助理在深夜接住一条询价',
       demo: [
         { who: 'in', text: '你好，冷气 1.5HP 安装多少钱？明天可以来吗？', time: '23:42' },
@@ -25,11 +24,13 @@ export const copy = {
     },
     pains: {
       title: '这些事，是不是每天都在发生？',
+      before: '现在',
+      after: '交给 AI 之后',
       items: [
-        { h: '晚上和周末的询价没人回', p: '客户等不到回复，第二天已经找了别家。' },
-        { h: '员工一张张核对单据和收据', p: '又慢又容易出错，旺季根本忙不过来。' },
-        { h: '同样的问题每天回答几十遍', p: '价格、地址、营业时间，客服天天复制粘贴。' },
-        { h: '数据散在 WhatsApp、Excel 和邮箱里', p: '谁跟进了谁，成交多少，老板看不到全貌。' },
+        { h: '晚上和周末的询价没人回', p: '客户等不到回复，第二天已经找了别家。', fix: 'AI 24 小时秒回，报价、预约当场搞定' },
+        { h: '员工一张张核对单据和收据', p: '又慢又容易出错，旺季根本忙不过来。', fix: 'AI 先读一遍，员工只做最后确认' },
+        { h: '同样的问题每天回答几十遍', p: '价格、地址、营业时间，客服天天复制粘贴。', fix: '常见问题自动回答，难题才转给真人' },
+        { h: '数据散在 WhatsApp、Excel 和邮箱里', p: '谁跟进了谁，成交多少，老板看不到全貌。', fix: '每条对话自动进表，日报直接推给你' },
       ],
     },
     services: {
@@ -37,19 +38,16 @@ export const copy = {
       sub: '不用换系统，不用请技术团队。我把 AI 接进你已经在用的工具里。',
       items: [
         {
-          tag: '01',
           h: 'WhatsApp AI 客服与询价助理',
           p: '24 小时自动回复常见问题、报价、预约，复杂的转给真人。每条询价自动记录、自动提醒跟进。',
           list: ['接入 WhatsApp Business', '用你的价格表和话术训练', '询价自动进表、到点提醒'],
         },
         {
-          tag: '02',
           h: '单据与收据 AI 识别',
           p: '客户拍照发来，AI 自动识别品牌、金额、日期，员工只需在电脑上一键核对。',
           list: ['收据、发票、表格识别', '人工复核界面', '记录可搜索、可导出'],
         },
         {
-          tag: '03',
           h: '流程自动化与内部工具',
           p: '把每天重复的手工活变成自动流程：数据同步、报表生成、内部知识库问答。',
           list: ['Excel / Google Sheets 自动化', '定时报表推送', '公司资料 AI 问答'],
@@ -129,12 +127,11 @@ export const copy = {
     langSwitch: '中文',
     nav: { services: 'Services', work: 'Work', process: 'Process', faq: 'FAQ', cta: 'WhatsApp me' },
     hero: {
-      eyebrow: 'AI automation · Malaysia / Singapore',
       title: ['Hand your repetitive customer chats', 'and back-office work to AI.'],
       sub: 'I build AI assistants for small businesses that plug into WhatsApp, Excel and the systems you already use: instant replies to inquiries, automatic receipt recognition, workflows that run themselves. I come from cloud and DevOps engineering, so what I ship runs reliably in production. Not a demo.',
       primary: 'Free WhatsApp consult',
       secondary: 'See real work',
-      trust: ['English / 中文', 'Works with your tools', 'Fixed project quotes'],
+      trust: ['Serving Malaysia / Singapore', 'English / 中文', 'Fixed project quotes'],
       demoLabel: 'Example: the AI assistant catches a late-night inquiry',
       demo: [
         { who: 'in', text: 'Hi, how much to install a 1.5HP aircon? Can you come tomorrow?', time: '23:42' },
@@ -146,11 +143,13 @@ export const copy = {
     },
     pains: {
       title: 'Does this happen every day?',
+      before: 'Today',
+      after: 'With AI',
       items: [
-        { h: 'Evening and weekend inquiries go unanswered', p: 'By the next morning the customer has gone elsewhere.' },
-        { h: 'Staff check receipts one by one', p: 'Slow, error-prone, and impossible in peak season.' },
-        { h: 'The same questions, dozens of times a day', p: 'Prices, address, opening hours: copy, paste, repeat.' },
-        { h: 'Data scattered across WhatsApp, Excel and email', p: "Who followed up with whom? What closed? Nobody sees the whole picture." },
+        { h: 'Evening and weekend inquiries go unanswered', p: 'By the next morning the customer has gone elsewhere.', fix: 'AI replies in seconds, 24/7, with quotes and bookings' },
+        { h: 'Staff check receipts one by one', p: 'Slow, error-prone, and impossible in peak season.', fix: 'AI reads them first; staff just confirm' },
+        { h: 'The same questions, dozens of times a day', p: 'Prices, address, opening hours: copy, paste, repeat.', fix: 'FAQs answered automatically; humans take the hard ones' },
+        { h: 'Data scattered across WhatsApp, Excel and email', p: "Who followed up with whom? What closed? Nobody sees the whole picture.", fix: 'Every chat logged to a sheet, daily report in your inbox' },
       ],
     },
     services: {
@@ -158,19 +157,16 @@ export const copy = {
       sub: 'No new system, no tech team needed. I plug AI into the tools you already use.',
       items: [
         {
-          tag: '01',
           h: 'WhatsApp AI assistant for inquiries',
           p: 'Answers FAQs, quotes and bookings around the clock, and hands tricky ones to a human. Every inquiry is logged with follow-up reminders.',
           list: ['Connects to WhatsApp Business', 'Trained on your price list and tone', 'Leads saved automatically, reminders on time'],
         },
         {
-          tag: '02',
           h: 'Receipt and document recognition',
           p: 'Customers send a photo; AI reads the brand, amount and date; your staff confirm with one click.',
           list: ['Receipts, invoices, forms', 'Human review screen', 'Searchable, exportable records'],
         },
         {
-          tag: '03',
           h: 'Workflow automation and internal tools',
           p: 'Turn daily manual chores into automatic workflows: data sync, report generation, Q&A over company knowledge.',
           list: ['Excel / Google Sheets automation', 'Scheduled reports', 'AI Q&A over your documents'],

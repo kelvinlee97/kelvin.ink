@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Icon from './Icon.astro';
 import { contactHref, mailto, FORMS, EMAIL, type Lang } from '../config';
 import { copy } from '../i18n';
 
@@ -7,21 +8,27 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const c = copy[lang];
 const wa = contactHref(c.waMessage);
+const zh = lang === 'zh';
+const flow = [
+  { icon: 'camera', text: zh ? '消费者用 WhatsApp 发收据' : 'Consumer sends a receipt on WhatsApp' },
+  { icon: 'bot', text: zh ? 'AI 识别品牌与金额' : 'AI reads the brand and amount' },
+  { icon: 'approve', text: zh ? '员工一键审核' : 'Staff approve in one click' },
+  { icon: 'chat', text: zh ? '结果自动回复消费者' : 'Result goes back automatically' },
+] as const;
+const whyIcons = ['server', 'layers', 'shield', 'talk'] as const;
 ---
 <Base lang={lang}>
-  <!-- Hero -->
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow">{c.hero.eyebrow}</p>
-        <h1>{c.hero.title[0]}<br /><span class="hl">{c.hero.title[1]}</span></h1>
+        <h1><span class="line">{c.hero.title[0]}</span><br /><span class="hl">{c.hero.title[1]}</span></h1>
         <p class="sub">{c.hero.sub}</p>
         <div class="row">
           <a class="btn btn-lg" data-cta="hero" href={wa}>{c.hero.primary}</a>
           <a class="btn btn-lg btn-ghost" href="#work">{c.hero.secondary}</a>
         </div>
         <ul class="trust">
-          {c.hero.trust.map((x) => <li>{x}</li>)}
+          {c.hero.trust.map((x) => <li><Icon name="check" size={16} />{x}</li>)}
         </ul>
       </div>
       <figure class="demo" aria-label={c.hero.demoLabel}>
@@ -42,63 +49,67 @@ const wa = contactHref(c.waMessage);
     </div>
   </section>
 
-  <!-- Pain points -->
   <section class="sec" id="pains">
     <div class="wrap">
       <h2 class="h2">{c.pains.title}</h2>
-      <div class="grid g4">
+      <div class="ba" role="table">
+        <div class="ba-head" role="row">
+          <span role="columnheader">{c.pains.before}</span>
+          <span role="columnheader">{c.pains.after}</span>
+        </div>
         {c.pains.items.map((x) => (
-          <div class="pain"><span class="x" aria-hidden="true">✕</span><h3>{x.h}</h3><p>{x.p}</p></div>
+          <div class="ba-row" role="row">
+            <div class="ba-pain" role="cell">
+              <span class="ico bad"><Icon name="x" size={16} /></span>
+              <div><h3>{x.h}</h3><p>{x.p}</p></div>
+            </div>
+            <div class="ba-fix" role="cell">
+              <span class="ico good"><Icon name="check" size={16} /></span>
+              <p>{x.fix}</p>
+            </div>
+          </div>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- Services -->
   <section class="sec" id="services">
     <div class="wrap">
-      <p class="kicker">// services</p>
       <h2 class="h2">{c.services.title}</h2>
       <p class="lede">{c.services.sub}</p>
-      <div class="grid g3">
+      <div class="svc-list">
         {c.services.items.map((s) => (
-          <article class="card svc">
-            <span class="num">{s.tag}</span>
-            <h3>{s.h}</h3>
-            <p>{s.p}</p>
-            <ul class="checks">{s.list.map((l) => <li>{l}</li>)}</ul>
+          <article class="svc">
+            <div>
+              <h3>{s.h}</h3>
+              <p>{s.p}</p>
+            </div>
+            <ul class="checks">{s.list.map((l) => <li><Icon name="check" size={16} />{l}</li>)}</ul>
           </article>
         ))}
       </div>
+      <a class="btn" data-cta="services" href={wa}>{c.hero.primary}</a>
     </div>
   </section>
 
-  <!-- Work -->
   <section class="sec" id="work">
     <div class="wrap">
-      <p class="kicker">// work</p>
       <h2 class="h2">{c.work.title}</h2>
       <p class="lede">{c.work.sub}</p>
-      <article class="card featured">
+      <article class="featured">
         <div>
           <p class="meta">{c.work.featured.kind}</p>
           <h3>{c.work.featured.name}</h3>
           <dl>
-            <dt>{lang === 'zh' ? '问题' : 'Problem'}</dt><dd>{c.work.featured.problem}</dd>
-            <dt>{lang === 'zh' ? '方案' : 'Solution'}</dt><dd>{c.work.featured.solution}</dd>
+            <dt>{zh ? '问题' : 'Problem'}</dt><dd>{c.work.featured.problem}</dd>
+            <dt>{zh ? '方案' : 'Solution'}</dt><dd>{c.work.featured.solution}</dd>
           </dl>
           <ul class="chips">{c.work.featured.stack.map((s) => <li>{s}</li>)}</ul>
-          <a class="link" href={c.work.featured.link}>{c.work.view} ClaimFlow →</a>
+          <a class="link" href={c.work.featured.link}>{c.work.view} ClaimFlow <Icon name="arrow" size={16} /></a>
         </div>
-        <div class="flow" aria-hidden="true">
-          <div class="step"><b>📸</b><span>{lang === 'zh' ? '消费者 WhatsApp 发收据' : 'Consumer sends receipt on WhatsApp'}</span></div>
-          <div class="arrow">↓</div>
-          <div class="step"><b>🤖</b><span>{lang === 'zh' ? 'AI 识别品牌与金额' : 'AI reads brand and amount'}</span></div>
-          <div class="arrow">↓</div>
-          <div class="step"><b>✅</b><span>{lang === 'zh' ? '员工一键审核' : 'Staff approve in one click'}</span></div>
-          <div class="arrow">↓</div>
-          <div class="step"><b>💬</b><span>{lang === 'zh' ? '结果自动回复消费者' : 'Result sent back automatically'}</span></div>
-        </div>
+        <ol class="flow">
+          {flow.map((f) => <li><span class="ico good"><Icon name={f.icon} size={18} /></span>{f.text}</li>)}
+        </ol>
       </article>
       <div class="grid g3 mt">
         {c.work.items.map((w) => (
@@ -106,48 +117,45 @@ const wa = contactHref(c.waMessage);
             <p class="meta">{w.kind}</p>
             <h3>{w.name}</h3>
             <p>{w.p}</p>
-            <span class="link">{c.work.view} →</span>
+            <span class="link">{c.work.view} <Icon name="arrow" size={16} /></span>
           </a>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- Process -->
   <section class="sec" id="process">
     <div class="wrap">
-      <p class="kicker">// process</p>
       <h2 class="h2">{c.process.title}</h2>
       <ol class="steps">
         {c.process.items.map((s, i) => (
-          <li><span class="num">{String(i + 1).padStart(2, '0')}</span><h3>{s.h}</h3><p>{s.p}</p></li>
+          <li><span class="step-n">{i + 1}</span><h3>{s.h}</h3><p>{s.p}</p></li>
         ))}
       </ol>
     </div>
   </section>
 
-  <!-- Why -->
   <section class="sec" id="why">
-    <div class="wrap">
+    <div class="wrap why-grid">
       <h2 class="h2">{c.why.title}</h2>
-      <div class="grid g4">
-        {c.why.items.map((x) => (
-          <div class="why"><h3>{x.h}</h3><p>{x.p}</p></div>
+      <dl class="why-list">
+        {c.why.items.map((x, i) => (
+          <div>
+            <dt><span class="ico good"><Icon name={whyIcons[i]} size={18} /></span>{x.h}</dt>
+            <dd>{x.p}</dd>
+          </div>
         ))}
-      </div>
+      </dl>
     </div>
   </section>
 
-  <!-- Labs -->
   <section class="sec" id="labs">
     <div class="wrap">
-      <p class="kicker">// labs</p>
       <h2 class="h2">{c.labs.title}</h2>
       <p class="lede">{c.labs.sub}</p>
       <div class="grid g2">
         {c.labs.items.map((p) => (
           <article class="card lab">
-            <span class="tag">beta soon</span>
             <h3>{p.name}</h3>
             <p>{p.p}</p>
             <a class="btn btn-ghost" data-cta="waitlist" href={FORMS.waitlist || mailto(c.labs.subject(p.name))}>{c.labs.join}</a>
@@ -157,18 +165,17 @@ const wa = contactHref(c.waMessage);
     </div>
   </section>
 
-  <!-- FAQ -->
   <section class="sec" id="faq">
-    <div class="wrap narrow">
-      <p class="kicker">// faq</p>
+    <div class="wrap faq-grid">
       <h2 class="h2">{c.faq.title}</h2>
-      {c.faq.items.map((f) => (
-        <details class="qa"><summary>{f.q}</summary><p>{f.a}</p></details>
-      ))}
+      <div>
+        {c.faq.items.map((f) => (
+          <details class="qa"><summary>{f.q}<Icon name="plus" size={20} class="qa-ico" /></summary><p>{f.a}</p></details>
+        ))}
+      </div>
     </div>
   </section>
 
-  <!-- Final CTA -->
   <section class="final">
     <div class="wrap">
       <h2>{c.final.title}</h2>
