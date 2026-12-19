@@ -1,51 +1,182 @@
 ---
 import Base from '../layouts/Base.astro';
-import { t, products, FORMS, mailto, localePath, WIKI_URL, EMAIL, type Lang } from '../config';
+import { contactHref, mailto, FORMS, EMAIL, type Lang } from '../config';
+import { copy } from '../i18n';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const s = t[lang];
-const altLang = lang === 'zh' ? 'en' : 'zh';
+const c = copy[lang];
+const wa = contactHref(c.waMessage);
 ---
-<Base lang={lang} altHref={localePath(altLang)} current="home">
-  <p class="prompt"><span class="u">kelvin@ink</span>:~$ <span class="c">whoami</span></p>
-  <h1>{s.whoami}<span class="cursor" aria-hidden="true"></span></h1>
+<Base lang={lang}>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">{c.hero.eyebrow}</p>
+        <h1>{c.hero.title[0]}<br /><span class="hl">{c.hero.title[1]}</span></h1>
+        <p class="sub">{c.hero.sub}</p>
+        <div class="row">
+          <a class="btn btn-lg" data-cta="hero" href={wa}>{c.hero.primary}</a>
+          <a class="btn btn-lg btn-ghost" href="#work">{c.hero.secondary}</a>
+        </div>
+        <ul class="trust">
+          {c.hero.trust.map((x) => <li>{x}</li>)}
+        </ul>
+      </div>
+      <figure class="demo" aria-label={c.hero.demoLabel}>
+        <div class="demo-top">
+          <span class="dots"><i></i><i></i><i></i></span>
+          <span>whatsapp · ai-assistant</span>
+        </div>
+        <div class="demo-body">
+          {c.hero.demo.map((m, i) => (
+            <div class={`msg ${m.who}`} style={`--d:${i * 0.9 + 0.3}s`}>
+              <p>{m.text}</p><time>{m.time}</time>
+            </div>
+          ))}
+          <p class="log" style={`--d:${c.hero.demo.length * 0.9 + 0.3}s`}>{c.hero.demoLog}</p>
+        </div>
+        <figcaption>{c.hero.demoLabel}</figcaption>
+      </figure>
+    </div>
+  </section>
 
-  <section id="products">
-    <h2>{s.productsTitle}</h2>
-    <p class="note">{s.productsNote}</p>
-    <div class="cards">
-      {products.map((p) => (
-        <article class="card">
-          <div class="head">
-            <span class="cmd">$ <b>./{p.cmd}</b> --status</span>
-            <span class="tag">{p.status[lang]}</span>
-          </div>
-          <h3>{p.name[lang]}</h3>
-          <p>{p.pitch[lang]}</p>
-          <a class="btn" href={FORMS.waitlist || mailto(s.waitlistSubject(p.name[lang]))}>{s.join}</a>
-        </article>
+  <!-- Pain points -->
+  <section class="sec" id="pains">
+    <div class="wrap">
+      <h2 class="h2">{c.pains.title}</h2>
+      <div class="grid g4">
+        {c.pains.items.map((x) => (
+          <div class="pain"><span class="x" aria-hidden="true">✕</span><h3>{x.h}</h3><p>{x.p}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="sec" id="services">
+    <div class="wrap">
+      <p class="kicker">// services</p>
+      <h2 class="h2">{c.services.title}</h2>
+      <p class="lede">{c.services.sub}</p>
+      <div class="grid g3">
+        {c.services.items.map((s) => (
+          <article class="card svc">
+            <span class="num">{s.tag}</span>
+            <h3>{s.h}</h3>
+            <p>{s.p}</p>
+            <ul class="checks">{s.list.map((l) => <li>{l}</li>)}</ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Work -->
+  <section class="sec" id="work">
+    <div class="wrap">
+      <p class="kicker">// work</p>
+      <h2 class="h2">{c.work.title}</h2>
+      <p class="lede">{c.work.sub}</p>
+      <article class="card featured">
+        <div>
+          <p class="meta">{c.work.featured.kind}</p>
+          <h3>{c.work.featured.name}</h3>
+          <dl>
+            <dt>{lang === 'zh' ? '问题' : 'Problem'}</dt><dd>{c.work.featured.problem}</dd>
+            <dt>{lang === 'zh' ? '方案' : 'Solution'}</dt><dd>{c.work.featured.solution}</dd>
+          </dl>
+          <ul class="chips">{c.work.featured.stack.map((s) => <li>{s}</li>)}</ul>
+          <a class="link" href={c.work.featured.link}>{c.work.view} ClaimFlow →</a>
+        </div>
+        <div class="flow" aria-hidden="true">
+          <div class="step"><b>📸</b><span>{lang === 'zh' ? '消费者 WhatsApp 发收据' : 'Consumer sends receipt on WhatsApp'}</span></div>
+          <div class="arrow">↓</div>
+          <div class="step"><b>🤖</b><span>{lang === 'zh' ? 'AI 识别品牌与金额' : 'AI reads brand and amount'}</span></div>
+          <div class="arrow">↓</div>
+          <div class="step"><b>✅</b><span>{lang === 'zh' ? '员工一键审核' : 'Staff approve in one click'}</span></div>
+          <div class="arrow">↓</div>
+          <div class="step"><b>💬</b><span>{lang === 'zh' ? '结果自动回复消费者' : 'Result sent back automatically'}</span></div>
+        </div>
+      </article>
+      <div class="grid g3 mt">
+        {c.work.items.map((w) => (
+          <a class="card work" href={w.link}>
+            <p class="meta">{w.kind}</p>
+            <h3>{w.name}</h3>
+            <p>{w.p}</p>
+            <span class="link">{c.work.view} →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="sec" id="process">
+    <div class="wrap">
+      <p class="kicker">// process</p>
+      <h2 class="h2">{c.process.title}</h2>
+      <ol class="steps">
+        {c.process.items.map((s, i) => (
+          <li><span class="num">{String(i + 1).padStart(2, '0')}</span><h3>{s.h}</h3><p>{s.p}</p></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Why -->
+  <section class="sec" id="why">
+    <div class="wrap">
+      <h2 class="h2">{c.why.title}</h2>
+      <div class="grid g4">
+        {c.why.items.map((x) => (
+          <div class="why"><h3>{x.h}</h3><p>{x.p}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Labs -->
+  <section class="sec" id="labs">
+    <div class="wrap">
+      <p class="kicker">// labs</p>
+      <h2 class="h2">{c.labs.title}</h2>
+      <p class="lede">{c.labs.sub}</p>
+      <div class="grid g2">
+        {c.labs.items.map((p) => (
+          <article class="card lab">
+            <span class="tag">beta soon</span>
+            <h3>{p.name}</h3>
+            <p>{p.p}</p>
+            <a class="btn btn-ghost" data-cta="waitlist" href={FORMS.waitlist || mailto(c.labs.subject(p.name))}>{c.labs.join}</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec" id="faq">
+    <div class="wrap narrow">
+      <p class="kicker">// faq</p>
+      <h2 class="h2">{c.faq.title}</h2>
+      {c.faq.items.map((f) => (
+        <details class="qa"><summary>{f.q}</summary><p>{f.a}</p></details>
       ))}
     </div>
   </section>
 
-  <section id="custom">
-    <h2>{s.customTitle}</h2>
-    <p>{s.customBody}</p>
-    <a class="btn" href={FORMS.contact || mailto(s.customSubject)}>{s.customCta}</a>
-  </section>
-
-
-  <section id="wiki">
-    <h2>{s.wikiTitle}</h2>
-    <p>{s.wikiBody} <a href={WIKI_URL}>wiki.kelvin.ink →</a></p>
-  </section>
-
-  <section id="contact">
-    <h2>{s.contactTitle}</h2>
-    <div class="row">
-      {FORMS.contact && <a class="btn" href={FORMS.contact}>{s.form}</a>}
-      <a class={FORMS.contact ? 'btn alt' : 'btn'} href={`mailto:${EMAIL}`}>{s.email}: {EMAIL}</a>
+  <!-- Final CTA -->
+  <section class="final">
+    <div class="wrap">
+      <h2>{c.final.title}</h2>
+      <p>{c.final.sub}</p>
+      <div class="row center">
+        <a class="btn btn-lg" data-cta="final" href={wa}>{c.final.cta}</a>
+        <a class="btn btn-lg btn-ghost" data-cta="final-email" href={FORMS.contact || mailto(c.waMessage)}>{c.final.email}: {EMAIL}</a>
+      </div>
     </div>
   </section>
 </Base>
