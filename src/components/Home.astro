@@ -1,51 +1,189 @@
 ---
 import Base from '../layouts/Base.astro';
-import { t, products, FORMS, mailto, localePath, WIKI_URL, EMAIL, type Lang } from '../config';
+import Icon from './Icon.astro';
+import { contactHref, mailto, FORMS, EMAIL, type Lang } from '../config';
+import { copy } from '../i18n';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const s = t[lang];
-const altLang = lang === 'zh' ? 'en' : 'zh';
+const c = copy[lang];
+const wa = contactHref(c.waMessage);
+const zh = lang === 'zh';
+const flow = [
+  { icon: 'camera', text: zh ? '消费者用 WhatsApp 发收据' : 'Consumer sends a receipt on WhatsApp' },
+  { icon: 'bot', text: zh ? 'AI 识别品牌与金额' : 'AI reads the brand and amount' },
+  { icon: 'approve', text: zh ? '员工一键审核' : 'Staff approve in one click' },
+  { icon: 'chat', text: zh ? '结果自动回复消费者' : 'Result goes back automatically' },
+] as const;
+const whyIcons = ['server', 'layers', 'shield', 'talk'] as const;
 ---
-<Base lang={lang} altHref={localePath(altLang)} current="home">
-  <p class="prompt"><span class="u">kelvin@ink</span>:~$ <span class="c">whoami</span></p>
-  <h1>{s.whoami}<span class="cursor" aria-hidden="true"></span></h1>
-
-  <section id="products">
-    <h2>{s.productsTitle}</h2>
-    <p class="note">{s.productsNote}</p>
-    <div class="cards">
-      {products.map((p) => (
-        <article class="card">
-          <div class="head">
-            <span class="cmd">$ <b>./{p.cmd}</b> --status</span>
-            <span class="tag">{p.status[lang]}</span>
-          </div>
-          <h3>{p.name[lang]}</h3>
-          <p>{p.pitch[lang]}</p>
-          <a class="btn" href={FORMS.waitlist || mailto(s.waitlistSubject(p.name[lang]))}>{s.join}</a>
-        </article>
-      ))}
+<Base lang={lang}>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1><span class="line">{c.hero.title[0]}</span><br /><span class="hl">{c.hero.title[1]}</span></h1>
+        <p class="sub">{c.hero.sub}</p>
+        <div class="row">
+          <a class="btn btn-lg" data-cta="hero" href={wa}>{c.hero.primary}</a>
+          <a class="btn btn-lg btn-ghost" href="#work">{c.hero.secondary}</a>
+        </div>
+        <ul class="trust">
+          {c.hero.trust.map((x) => <li><Icon name="check" size={16} />{x}</li>)}
+        </ul>
+      </div>
+      <figure class="demo" aria-label={c.hero.demoLabel}>
+        <div class="demo-top">
+          <span class="dots"><i></i><i></i><i></i></span>
+          <span>whatsapp · ai-assistant</span>
+        </div>
+        <div class="demo-body">
+          {c.hero.demo.map((m, i) => (
+            <div class={`msg ${m.who}`} style={`--d:${i * 0.9 + 0.3}s`}>
+              <p>{m.text}</p><time>{m.time}</time>
+            </div>
+          ))}
+          <p class="log" style={`--d:${c.hero.demo.length * 0.9 + 0.3}s`}>{c.hero.demoLog}</p>
+        </div>
+        <figcaption>{c.hero.demoLabel}</figcaption>
+      </figure>
     </div>
   </section>
 
-  <section id="custom">
-    <h2>{s.customTitle}</h2>
-    <p>{s.customBody}</p>
-    <a class="btn" href={FORMS.contact || mailto(s.customSubject)}>{s.customCta}</a>
+  <section class="sec" id="pains">
+    <div class="wrap">
+      <h2 class="h2">{c.pains.title}</h2>
+      <div class="ba" role="table">
+        <div class="ba-head" role="row">
+          <span role="columnheader">{c.pains.before}</span>
+          <span role="columnheader">{c.pains.after}</span>
+        </div>
+        {c.pains.items.map((x) => (
+          <div class="ba-row" role="row">
+            <div class="ba-pain" role="cell">
+              <span class="ico bad"><Icon name="x" size={16} /></span>
+              <div><h3>{x.h}</h3><p>{x.p}</p></div>
+            </div>
+            <div class="ba-fix" role="cell">
+              <span class="ico good"><Icon name="check" size={16} /></span>
+              <p>{x.fix}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
   </section>
 
-
-  <section id="wiki">
-    <h2>{s.wikiTitle}</h2>
-    <p>{s.wikiBody} <a href={WIKI_URL}>wiki.kelvin.ink →</a></p>
+  <section class="sec" id="services">
+    <div class="wrap">
+      <h2 class="h2">{c.services.title}</h2>
+      <p class="lede">{c.services.sub}</p>
+      <div class="svc-list">
+        {c.services.items.map((s) => (
+          <article class="svc">
+            <div>
+              <h3>{s.h}</h3>
+              <p>{s.p}</p>
+            </div>
+            <ul class="checks">{s.list.map((l) => <li><Icon name="check" size={16} />{l}</li>)}</ul>
+          </article>
+        ))}
+      </div>
+      <a class="btn" data-cta="services" href={wa}>{c.hero.primary}</a>
+    </div>
   </section>
 
-  <section id="contact">
-    <h2>{s.contactTitle}</h2>
-    <div class="row">
-      {FORMS.contact && <a class="btn" href={FORMS.contact}>{s.form}</a>}
-      <a class={FORMS.contact ? 'btn alt' : 'btn'} href={`mailto:${EMAIL}`}>{s.email}: {EMAIL}</a>
+  <section class="sec" id="work">
+    <div class="wrap">
+      <h2 class="h2">{c.work.title}</h2>
+      <p class="lede">{c.work.sub}</p>
+      <article class="featured">
+        <div>
+          <p class="meta">{c.work.featured.kind}</p>
+          <h3>{c.work.featured.name}</h3>
+          <dl>
+            <dt>{zh ? '问题' : 'Problem'}</dt><dd>{c.work.featured.problem}</dd>
+            <dt>{zh ? '方案' : 'Solution'}</dt><dd>{c.work.featured.solution}</dd>
+          </dl>
+          <ul class="chips">{c.work.featured.stack.map((s) => <li>{s}</li>)}</ul>
+          <a class="link" href={c.work.featured.link}>{c.work.view} ClaimFlow <Icon name="arrow" size={16} /></a>
+        </div>
+        <ol class="flow">
+          {flow.map((f) => <li><span class="ico good"><Icon name={f.icon} size={18} /></span>{f.text}</li>)}
+        </ol>
+      </article>
+      <div class="grid g3 mt">
+        {c.work.items.map((w) => (
+          <a class="card work" href={w.link}>
+            <p class="meta">{w.kind}</p>
+            <h3>{w.name}</h3>
+            <p>{w.p}</p>
+            <span class="link">{c.work.view} <Icon name="arrow" size={16} /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="process">
+    <div class="wrap">
+      <h2 class="h2">{c.process.title}</h2>
+      <ol class="steps">
+        {c.process.items.map((s, i) => (
+          <li><span class="step-n">{i + 1}</span><h3>{s.h}</h3><p>{s.p}</p></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" id="why">
+    <div class="wrap why-grid">
+      <h2 class="h2">{c.why.title}</h2>
+      <dl class="why-list">
+        {c.why.items.map((x, i) => (
+          <div>
+            <dt><span class="ico good"><Icon name={whyIcons[i]} size={18} /></span>{x.h}</dt>
+            <dd>{x.p}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="sec" id="labs">
+    <div class="wrap">
+      <h2 class="h2">{c.labs.title}</h2>
+      <p class="lede">{c.labs.sub}</p>
+      <div class="grid g2">
+        {c.labs.items.map((p) => (
+          <article class="card lab">
+            <h3>{p.name}</h3>
+            <p>{p.p}</p>
+            <a class="btn btn-ghost" data-cta="waitlist" href={FORMS.waitlist || mailto(c.labs.subject(p.name))}>{c.labs.join}</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="faq">
+    <div class="wrap faq-grid">
+      <h2 class="h2">{c.faq.title}</h2>
+      <div>
+        {c.faq.items.map((f) => (
+          <details class="qa"><summary>{f.q}<Icon name="plus" size={20} class="qa-ico" /></summary><p>{f.a}</p></details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <h2>{c.final.title}</h2>
+      <p>{c.final.sub}</p>
+      <div class="row center">
+        <a class="btn btn-lg" data-cta="final" href={wa}>{c.final.cta}</a>
+        <a class="btn btn-lg btn-ghost" data-cta="final-email" href={FORMS.contact || mailto(c.waMessage)}>{c.final.email}: {EMAIL}</a>
+      </div>
     </div>
   </section>
 </Base>
