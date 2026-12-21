@@ -15,6 +15,6 @@ Kelvin 的 AI 产品工作室站点。Astro 静态站，push 到 `main` 后由 G
 - 广告链接带 `utm_source` / `utm_campaign`，页面会记住并附在 WhatsApp 消息或邮件主题末尾，方便知道客户从哪个广告来。
 - 每个主按钮带 `data-cta`，点击时推送 `cta_click` 到 dataLayer，并触发 GA4 `generate_lead` 和 Meta Pixel `Contact`。
 
-## 切到 kelvin.ink 根域名
+## 域名
 
-`astro.config.mjs` 里把 `site` 改为 `https://kelvin.ink`，删掉 `base`；新增 `public/CNAME`，内容为 `kelvin.ink`；然后在 Namecheap 改 DNS。
+站点在 https://kelvin.ink （GitHub Pages 自定义域名，DNS 在 Namecheap）。`public/CNAME` 记录域名，Pages 设置里的 Custom domain 也要是 kelvin.ink。
