@@ -12,7 +12,7 @@ const { lang } = Astro.props;
 const c = copy[lang];
 const altLang = lang === 'zh' ? 'en' : 'zh';
 const canonical = new URL(lang === 'zh' ? '/' : '/en/', SITE_URL).href;
-const ogImage = new URL(url('/og.png'), Astro.site).href;
+const ogImage = new URL(url('/og.png'), SITE_URL).href;
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
@@ -34,14 +34,25 @@ const jsonLd = {
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="zh" href={new URL('/', SITE_URL).href} />
     <link rel="alternate" hreflang="en" href={new URL('/en/', SITE_URL).href} />
+    <link rel="alternate" hreflang="x-default" href={new URL('/', SITE_URL).href} />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="kelvin.ink" />
+    <meta property="og:locale" content={lang === 'zh' ? 'zh_CN' : 'en_US'} />
+    <meta property="og:locale:alternate" content={lang === 'zh' ? 'en_US' : 'zh_CN'} />
     <meta property="og:title" content={c.title} />
     <meta property="og:description" content={c.description} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={c.title} />
     <meta property="og:url" content={canonical} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#0b0f0c" />
+    <meta name="twitter:title" content={c.title} />
+    <meta name="twitter:description" content={c.description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="theme-color" content="#0a0d0b" />
     <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={url('/apple-touch-icon.png')} />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     {ANALYTICS.ga4 && (
       <>
