@@ -7,7 +7,7 @@ import { copy } from '../i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const c = copy[lang];
-const wa = contactHref(c.waMessage);
+const cta = contactHref(c.contactMessage);
 const zh = lang === 'zh';
 const flow = [
   { icon: 'camera', text: zh ? '消费者用 WhatsApp 发收据' : 'Consumer sends a receipt on WhatsApp' },
@@ -24,7 +24,7 @@ const whyIcons = ['server', 'layers', 'shield', 'talk'] as const;
         <h1><span class="line">{c.hero.title[0]}</span><br /><span class="hl">{c.hero.title[1]}</span></h1>
         <p class="sub">{c.hero.sub}</p>
         <div class="row">
-          <a class="btn btn-lg" data-cta="hero" href={wa}>{c.hero.primary}</a>
+          <a class="btn btn-lg" data-cta="hero" href={cta}>{c.hero.primary}</a>
           <a class="btn btn-lg btn-ghost" href="#work">{c.hero.secondary}</a>
         </div>
         <ul class="trust">
@@ -88,7 +88,7 @@ const whyIcons = ['server', 'layers', 'shield', 'talk'] as const;
           </article>
         ))}
       </div>
-      <a class="btn" data-cta="services" href={wa}>{c.hero.primary}</a>
+      <a class="btn" data-cta="services" href={cta}>{c.hero.primary}</a>
     </div>
   </section>
 
@@ -181,8 +181,8 @@ const whyIcons = ['server', 'layers', 'shield', 'talk'] as const;
       <h2>{c.final.title}</h2>
       <p>{c.final.sub}</p>
       <div class="row center">
-        <a class="btn btn-lg" data-cta="final" href={wa}>{c.final.cta}</a>
-        <a class="btn btn-lg btn-ghost" data-cta="final-email" href={FORMS.contact || mailto(c.waMessage)}>{c.final.email}: {EMAIL}</a>
+        <a class="btn btn-lg" data-cta="final" href={cta}>{c.final.cta}</a>
+        {FORMS.contact && <a class="btn btn-lg btn-ghost" data-cta="final-email" href={mailto(c.contactMessage)}>{c.final.email}: {EMAIL}</a>}
       </div>
     </div>
   </section>

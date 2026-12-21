@@ -6,11 +6,11 @@ export const copy = {
     description:
       '把重复的客户沟通和后台流程交给 AI：WhatsApp AI 客服、询价自动跟进、单据 AI 识别、内部流程自动化。云与 DevOps 出身，交付能稳定上线的系统。',
     langSwitch: 'EN',
-    nav: { services: '服务', work: '案例', process: '流程', faq: '常见问题', cta: 'WhatsApp 咨询' },
+    nav: { services: '服务', work: '案例', process: '流程', faq: '常见问题', cta: '免费咨询' },
     hero: {
       title: ['客户沟通和后台杂事，', '交给 AI。'],
       sub: '我为中小企业搭建接入 WhatsApp、Excel 和现有系统的 AI 助理：询价秒回、单据自动识别、流程自动运行。云和 DevOps 工程师出身，交付的是能稳定跑在生产环境的系统，不是演示。',
-      primary: 'WhatsApp 免费咨询',
+      primary: '预约免费咨询',
       secondary: '看真实案例',
       trust: ['服务马来西亚 / 新加坡', '中文 / English 沟通', '按项目报价'],
       demoLabel: '示意：AI 助理在深夜接住一条询价',
@@ -85,7 +85,7 @@ export const copy = {
     process: {
       title: '合作流程',
       items: [
-        { h: '免费咨询', p: '在 WhatsApp 上聊聊你的业务，我帮你判断哪些环节值得交给 AI。' },
+        { h: '免费咨询', p: '留下联系方式和需求，我会主动联系你，帮你判断哪些环节值得交给 AI。' },
         { h: '方案与报价', p: '给出具体做什么、怎么做、多少钱。范围清楚了再开工。' },
         { h: '原型试用', p: '先做一个能用的版本，用你的真实数据跑，满意了再上线。' },
         { h: '上线与维护', p: '部署、监控、持续优化。出了问题有人负责。' },
@@ -112,12 +112,12 @@ export const copy = {
     },
     final: {
       title: '有一个环节每天都在耗你的时间？',
-      sub: '花 15 分钟在 WhatsApp 上和我聊聊，看看 AI 能不能接手。',
-      cta: 'WhatsApp 免费咨询',
+      sub: '留下你的需求，我会主动联系你，一起看看 AI 能不能接手。',
+      cta: '预约免费咨询',
       email: '或发邮件',
     },
     footer: { wiki: 'LLM Wiki' },
-    waMessage: '你好 Kelvin，我想了解一下 AI 自动化。',
+    contactMessage: '你好 Kelvin，我想了解一下 AI 自动化。',
   },
   en: {
     htmlLang: 'en',
@@ -125,11 +125,11 @@ export const copy = {
     description:
       'Hand repetitive customer chats and back-office work to AI: WhatsApp AI assistants, inquiry follow-up, receipt and document recognition, workflow automation. Built by a cloud and DevOps engineer, ready for production.',
     langSwitch: '中文',
-    nav: { services: 'Services', work: 'Work', process: 'Process', faq: 'FAQ', cta: 'WhatsApp me' },
+    nav: { services: 'Services', work: 'Work', process: 'Process', faq: 'FAQ', cta: 'Free consult' },
     hero: {
       title: ['Hand your repetitive customer chats', 'and back-office work to AI.'],
       sub: 'I build AI assistants for small businesses that plug into WhatsApp, Excel and the systems you already use: instant replies to inquiries, automatic receipt recognition, workflows that run themselves. I come from cloud and DevOps engineering, so what I ship runs reliably in production. Not a demo.',
-      primary: 'Free WhatsApp consult',
+      primary: 'Book a free consult',
       secondary: 'See real work',
       trust: ['Serving Malaysia / Singapore', 'English / 中文', 'Fixed project quotes'],
       demoLabel: 'Example: the AI assistant catches a late-night inquiry',
@@ -204,7 +204,7 @@ export const copy = {
     process: {
       title: 'How we work together',
       items: [
-        { h: 'Free consult', p: "Tell me about your business on WhatsApp. I'll point out which steps are worth handing to AI." },
+        { h: 'Free consult', p: "Leave your details and what you need. I'll get back to you and point out which steps are worth handing to AI." },
         { h: 'Plan and quote', p: 'What gets built, how, and for how much. We start once the scope is clear.' },
         { h: 'Prototype trial', p: 'A working version first, run on your real data. We go live when you are happy.' },
         { h: 'Launch and support', p: 'Deployment, monitoring, ongoing improvements. Someone is accountable when things break.' },
@@ -231,11 +231,11 @@ export const copy = {
     },
     final: {
       title: 'Is one task eating your time every day?',
-      sub: "Spend 15 minutes with me on WhatsApp and let's see if AI can take it over.",
-      cta: 'Free WhatsApp consult',
+      sub: "Tell me what you need and I'll get back to you to see if AI can take it over.",
+      cta: 'Book a free consult',
       email: 'or email',
     },
     footer: { wiki: 'LLM Wiki' },
-    waMessage: "Hi Kelvin, I'd like to learn more about AI automation.",
+    contactMessage: "Hi Kelvin, I'd like to learn more about AI automation.",
   },
 } as const;
