@@ -21,7 +21,7 @@ export const GITHUB_URL = 'https://github.com/kelvinlee97';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 export const url = (path: string) => `${base}${path.startsWith('/') ? path : `/${path}`}`;
 export const localePath = (lang: Lang, path = '/') =>
-  url(lang === 'zh' ? path : `/en${path === '/' ? '/' : path}`);
+  url(lang === 'en' ? path : `/zh${path === '/' ? '/' : path}`);
 
 export const mailto = (subject: string) =>
   `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}`;

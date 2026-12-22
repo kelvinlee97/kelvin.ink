@@ -2,12 +2,14 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://kelvin.ink/</loc>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://kelvin.ink/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://kelvin.ink/en/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://kelvin.ink/zh/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kelvin.ink/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kelvin.ink/"/>
   </url>
   <url>
-    <loc>https://kelvin.ink/en/</loc>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://kelvin.ink/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://kelvin.ink/en/"/>
+    <loc>https://kelvin.ink/zh/</loc>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://kelvin.ink/zh/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kelvin.ink/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kelvin.ink/"/>
   </url>
 </urlset>

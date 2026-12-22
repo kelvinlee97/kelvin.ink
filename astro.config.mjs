@@ -4,9 +4,10 @@ import { defineConfig } from 'astro/config';
 export default defineConfig({
   site: 'https://kelvin.ink',
   trailingSlash: 'ignore',
+  redirects: { '/en': '/' },
   i18n: {
-    locales: ['zh', 'en'],
-    defaultLocale: 'zh',
+    locales: ['en', 'zh'],
+    defaultLocale: 'en',
     routing: { prefixDefaultLocale: false },
   },
 });
