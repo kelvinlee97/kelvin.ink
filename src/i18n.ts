@@ -6,13 +6,14 @@ export const copy = {
     description:
       '把重复的客户沟通和后台流程交给 AI：WhatsApp AI 客服、询价自动跟进、单据 AI 识别、内部流程自动化。云与 DevOps 出身，交付能稳定上线的系统。',
     langSwitch: 'EN',
+    navLabel: '主导航',
     nav: { services: '服务', work: '案例', process: '流程', faq: '常见问题', cta: '免费咨询' },
     hero: {
       title: ['客户沟通和后台杂事，', '交给 AI。'],
       sub: '我为中小企业搭建接入 WhatsApp、Excel 和现有系统的 AI 助理：询价秒回、单据自动识别、流程自动运行。云和 DevOps 工程师出身，交付的是能稳定跑在生产环境的系统，不是演示。',
       primary: '预约免费咨询',
       secondary: '看真实案例',
-      trust: ['服务马来西亚 / 新加坡', '中文 / English 沟通', '按项目报价'],
+      trust: ['服务马来西亚 / 新加坡', '中文 / 英文沟通', '按项目报价'],
       demoLabel: '示意：AI 助理在深夜接住一条询价',
       demo: [
         { who: 'in', text: '你好，冷气 1.5HP 安装多少钱？明天可以来吗？', time: '23:42' },
@@ -125,13 +126,14 @@ export const copy = {
     description:
       'Hand repetitive customer chats and back-office work to AI: WhatsApp AI assistants, inquiry follow-up, receipt and document recognition, workflow automation. Built by a cloud and DevOps engineer, ready for production.',
     langSwitch: '中文',
+    navLabel: 'Main',
     nav: { services: 'Services', work: 'Work', process: 'Process', faq: 'FAQ', cta: 'Free consult' },
     hero: {
       title: ['Hand your repetitive customer chats', 'and back-office work to AI.'],
       sub: 'I build AI assistants for small businesses that plug into WhatsApp, Excel and the systems you already use: instant replies to inquiries, automatic receipt recognition, workflows that run themselves. I come from cloud and DevOps engineering, so what I ship runs reliably in production. Not a demo.',
       primary: 'Book a free consult',
       secondary: 'See real work',
-      trust: ['Serving Malaysia / Singapore', 'English / 中文', 'Fixed project quotes'],
+      trust: ['Serving Malaysia / Singapore', 'English / Chinese', 'Fixed project quotes'],
       demoLabel: 'Example: the AI assistant catches a late-night inquiry',
       demo: [
         { who: 'in', text: 'Hi, how much to install a 1.5HP aircon? Can you come tomorrow?', time: '23:42' },

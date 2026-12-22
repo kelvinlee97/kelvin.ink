@@ -13,7 +13,7 @@ const { lang } = Astro.props;
 const c = copy[lang];
 const altLang = lang === 'en' ? 'zh' : 'en';
 const canonical = new URL(lang === 'en' ? '/' : '/zh/', SITE_URL).href;
-const ogImage = new URL(url('/og.png'), SITE_URL).href;
+const ogImage = new URL(url(`/og-${lang}.png`), SITE_URL).href;
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
@@ -51,6 +51,7 @@ const jsonLd = {
     <meta name="twitter:title" content={c.title} />
     <meta name="twitter:description" content={c.description} />
     <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={c.title} />
     <meta name="theme-color" content="#0a0d0b" />
     <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
     <link rel="apple-touch-icon" href={url('/apple-touch-icon.png')} />
@@ -82,14 +83,14 @@ const jsonLd = {
     <header class="bar">
       <div class="wrap bar-in">
         <a class="logo" href={localePath(lang)}><span class="p">kelvin</span>.ink<span class="cursor" aria-hidden="true"></span></a>
-        <nav aria-label="main">
+        <nav aria-label={c.navLabel}>
           <a href="#services">{c.nav.services}</a>
           <a href="#work">{c.nav.work}</a>
           <a href="#process">{c.nav.process}</a>
           <a href="#faq">{c.nav.faq}</a>
         </nav>
         <div class="bar-right">
-          <a class="lang" href={localePath(altLang)} hreflang={altLang}>{c.langSwitch}</a>
+          <a class="lang" href={localePath(altLang)} hreflang={altLang} lang={copy[altLang].htmlLang}>{c.langSwitch}</a>
           <a class="btn btn-sm" data-cta="nav" href={contactHref(c.contactMessage)}>{c.nav.cta}</a>
         </div>
       </div>

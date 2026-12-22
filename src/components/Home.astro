@@ -34,7 +34,7 @@ const whyIcons = ['server', 'layers', 'shield', 'talk'] as const;
       <figure class="demo" aria-label={c.hero.demoLabel}>
         <div class="demo-top">
           <span class="dots"><i></i><i></i><i></i></span>
-          <span>whatsapp · ai-assistant</span>
+          <span>{zh ? 'WhatsApp · AI 助理' : 'whatsapp · ai-assistant'}</span>
         </div>
         <div class="demo-body">
           {c.hero.demo.map((m, i) => (
