@@ -1,0 +1,15 @@
+---
+// 旧英文网址 /en/ 跳到 /。用脚本跳转是为了带上 utm 参数和 #锚点，旧广告链接仍能追踪。
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Redirecting to kelvin.ink</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href="https://kelvin.ink/" />
+    <script is:inline>location.replace('/' + location.search + location.hash);</script>
+    <noscript><meta http-equiv="refresh" content="0;url=/" /></noscript>
+  </head>
+  <body><a href="/">kelvin.ink</a></body>
+</html>
