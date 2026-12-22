@@ -9,7 +9,7 @@ Kelvin 的 AI 产品工作室站点。Astro 静态站，push 到 `main` 后由 G
 - 不在网站或仓库里放 Kelvin 的私人电话或 WhatsApp 号码（仓库是公开的）。客户先留资，Kelvin 再主动联系。
 - 不替 Kelvin 编造经历、数据、客户案例或承诺；不确定的事实先问他。
 - 设计按 impeccable 的 craft floor：不加 eyebrow/kicker、渐变文字、emoji 图标、彩色发光阴影。图标用 `src/components/Icon.astro`。
-- 分享图 `public/og.png` 由 `scripts/og.html` 截图生成，改了主标题要重新生成。
+- 分享图 `public/og-en.png` / `og-zh.png` 由 `scripts/og.html`（`?lang=zh` 为中文版）按 1200×630 截图生成，改了主标题要重新生成。
 
 ## 投放广告
 
