@@ -5,8 +5,8 @@ export default defineConfig({
   site: 'https://kelvin.ink',
   trailingSlash: 'ignore',
   i18n: {
-    locales: ['zh', 'en'],
-    defaultLocale: 'zh',
+    locales: ['en', 'zh'],
+    defaultLocale: 'en',
     routing: { prefixDefaultLocale: false },
   },
 });

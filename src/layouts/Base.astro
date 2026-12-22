@@ -11,8 +11,8 @@ interface Props {
 }
 const { lang } = Astro.props;
 const c = copy[lang];
-const altLang = lang === 'zh' ? 'en' : 'zh';
-const canonical = new URL(lang === 'zh' ? '/' : '/en/', SITE_URL).href;
+const altLang = lang === 'en' ? 'zh' : 'en';
+const canonical = new URL(lang === 'en' ? '/' : '/zh/', SITE_URL).href;
 const ogImage = new URL(url('/og.png'), SITE_URL).href;
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -33,8 +33,8 @@ const jsonLd = {
     <title>{c.title}</title>
     <meta name="description" content={c.description} />
     <link rel="canonical" href={canonical} />
-    <link rel="alternate" hreflang="zh" href={new URL('/', SITE_URL).href} />
-    <link rel="alternate" hreflang="en" href={new URL('/en/', SITE_URL).href} />
+    <link rel="alternate" hreflang="zh" href={new URL('/zh/', SITE_URL).href} />
+    <link rel="alternate" hreflang="en" href={new URL('/', SITE_URL).href} />
     <link rel="alternate" hreflang="x-default" href={new URL('/', SITE_URL).href} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="kelvin.ink" />
