@@ -1,4 +1,12 @@
 // 首页全部文案。改字就改这里。
+
+// ClaimFlow 流程图里的一步。icon 必须是 src/components/Icon.astro 里已有的图标名。
+export type FlowIcon = 'camera' | 'bot' | 'approve' | 'chat';
+export interface FlowStep {
+  icon: FlowIcon;
+  text: string;
+}
+
 export const copy = {
   zh: {
     htmlLang: 'zh-CN',
@@ -65,6 +73,12 @@ export const copy = {
         solution: '消费者直接用 WhatsApp 发送收据照片，AI 自动识别品牌和金额，员工在电脑上快速审核，结果自动回复给消费者，所有记录可随时查询。',
         stack: ['WhatsApp Cloud API', 'AI 识别', 'Next.js', 'Supabase'],
         link: 'https://github.com/kelvinlee97/ClaimFlow',
+        flow: [
+          { icon: 'camera', text: '消费者用 WhatsApp 发收据' },
+          { icon: 'bot', text: 'AI 识别品牌与金额' },
+          { icon: 'approve', text: '员工一键审核' },
+          { icon: 'chat', text: '结果自动回复消费者' },
+        ] satisfies readonly FlowStep[],
       },
       items: [
         { name: 'LLM Wiki', kind: '公开知识库', p: '把我读过的 AI 资料整理成可检索的中文知识库，持续更新。', link: 'https://wiki.kelvin.ink' },
@@ -185,6 +199,12 @@ export const copy = {
         solution: 'Consumers send a receipt photo on WhatsApp, AI identifies the brand and amount, staff review it quickly on screen, and results go back to the consumer automatically. Every record stays searchable.',
         stack: ['WhatsApp Cloud API', 'AI recognition', 'Next.js', 'Supabase'],
         link: 'https://github.com/kelvinlee97/ClaimFlow',
+        flow: [
+          { icon: 'camera', text: 'Consumer sends a receipt on WhatsApp' },
+          { icon: 'bot', text: 'AI reads the brand and amount' },
+          { icon: 'approve', text: 'Staff approve in one click' },
+          { icon: 'chat', text: 'Result goes back automatically' },
+        ] satisfies readonly FlowStep[],
       },
       items: [
         { name: 'LLM Wiki', kind: 'Public knowledge base', p: 'The AI material I read, organised into a searchable knowledge base (in Chinese), updated continuously.', link: 'https://wiki.kelvin.ink' },
