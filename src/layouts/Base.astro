@@ -125,10 +125,12 @@ const jsonLd = {
         } catch (e) { var utm = null; }
         var tag = utm ? ' [' + [utm.utm_source, utm.utm_campaign].filter(Boolean).join(' / ') + ']' : '';
         document.querySelectorAll('[data-cta]').forEach(function (a) {
-          if (tag) {
+          if (tag && a.protocol === 'mailto:') {
             var u = new URL(a.href);
-            var k = u.protocol === 'mailto:' ? 'subject' : 'text';
-            if (u.searchParams.has(k)) { u.searchParams.set(k, u.searchParams.get(k) + tag); a.href = k === 'subject' ? u.toString().replace(/\+/g, '%20') : u.toString(); }
+            if (u.searchParams.has('subject')) {
+              u.searchParams.set('subject', u.searchParams.get('subject') + tag);
+              a.href = u.toString().replace(/\+/g, '%20');
+            }
           }
           a.addEventListener('click', function () {
             var where = a.getAttribute('data-cta');
