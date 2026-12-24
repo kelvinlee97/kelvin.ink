@@ -1,4 +1,19 @@
-// 首页全部文案。改字就改这里。
+// 首页和 404 页的全部文案。改字就改这里。
+
+// ClaimFlow 流程图里的一步。icon 必须是 src/components/Icon.astro 里已有的图标名。
+export type FlowIcon = 'camera' | 'bot' | 'approve' | 'chat';
+export interface FlowStep {
+  icon: FlowIcon;
+  text: string;
+}
+
+// 孵化中的产品。demo 是公开演示的链接；不填就只显示候补按钮。
+export interface LabItem {
+  name: string;
+  p: string;
+  demo?: string;
+}
+
 export const copy = {
   zh: {
     htmlLang: 'zh-CN',
@@ -65,6 +80,12 @@ export const copy = {
         solution: '消费者直接用 WhatsApp 发送收据照片，AI 自动识别品牌和金额，员工在电脑上快速审核，结果自动回复给消费者，所有记录可随时查询。',
         stack: ['WhatsApp Cloud API', 'AI 识别', 'Next.js', 'Supabase'],
         link: 'https://github.com/kelvinlee97/ClaimFlow',
+        flow: [
+          { icon: 'camera', text: '消费者用 WhatsApp 发收据' },
+          { icon: 'bot', text: 'AI 识别品牌与金额' },
+          { icon: 'approve', text: '员工一键审核' },
+          { icon: 'chat', text: '结果自动回复消费者' },
+        ] satisfies readonly FlowStep[],
       },
       items: [
         { name: 'LLM Wiki', kind: '公开知识库', p: '把我读过的 AI 资料整理成可检索的中文知识库，持续更新。', link: 'https://wiki.kelvin.ink' },
@@ -78,9 +99,10 @@ export const copy = {
       sub: '还在早期。加入候补名单，第一批免费试用：报名人数决定我先做哪个。',
       items: [
         { name: '不漏单 · AI 询价助理', p: '替中小商家自动接住每一条询价：即时回复、跟进提醒，不再漏单。' },
-        { name: '耳道实时监控', p: '接上可视挖耳勺，用手机实时看清耳道，安全挖耳。' },
-      ],
+        { name: '耳道实时监控', p: '接上可视挖耳勺，用手机实时看清耳道，安全挖耳。', demo: 'https://kelvinlee97.github.io/ear-cam/?lang=zh' },
+      ] satisfies readonly LabItem[],
       join: '加入候补',
+      openDemo: '打开在线演示',
       subject: (n: string) => `加入候补：${n}`,
     },
     process: {
@@ -118,6 +140,11 @@ export const copy = {
       email: '或发邮件',
     },
     footer: { wiki: 'LLM Wiki' },
+    notFound: {
+      title: '找不到这个页面',
+      p: '链接可能已经失效，或者页面已经搬走了。',
+      cta: '回到首页',
+    },
     contactMessage: '你好 Kelvin，我想了解一下 AI 自动化。',
   },
   en: {
@@ -185,6 +212,12 @@ export const copy = {
         solution: 'Consumers send a receipt photo on WhatsApp, AI identifies the brand and amount, staff review it quickly on screen, and results go back to the consumer automatically. Every record stays searchable.',
         stack: ['WhatsApp Cloud API', 'AI recognition', 'Next.js', 'Supabase'],
         link: 'https://github.com/kelvinlee97/ClaimFlow',
+        flow: [
+          { icon: 'camera', text: 'Consumer sends a receipt on WhatsApp' },
+          { icon: 'bot', text: 'AI reads the brand and amount' },
+          { icon: 'approve', text: 'Staff approve in one click' },
+          { icon: 'chat', text: 'Result goes back automatically' },
+        ] satisfies readonly FlowStep[],
       },
       items: [
         { name: 'LLM Wiki', kind: 'Public knowledge base', p: 'The AI material I read, organised into a searchable knowledge base (in Chinese), updated continuously.', link: 'https://wiki.kelvin.ink' },
@@ -198,9 +231,10 @@ export const copy = {
       sub: 'Early stage. Join a waitlist for free early access: signups decide what I build first.',
       items: [
         { name: 'Bulou · AI inquiry assistant', p: 'Catches every inquiry for small businesses: instant replies and follow-up reminders, so no deal slips through.' },
-        { name: 'Ear-cam · live ear view', p: 'Pair a camera ear pick with your phone and see your ear canal live, so cleaning is safe.' },
-      ],
+        { name: 'Ear-cam · live ear view', p: 'Pair a camera ear pick with your phone and see your ear canal live, so cleaning is safe.', demo: 'https://kelvinlee97.github.io/ear-cam/' },
+      ] satisfies readonly LabItem[],
       join: 'Join waitlist',
+      openDemo: 'Open live demo',
       subject: (n: string) => `Waitlist: ${n}`,
     },
     process: {
@@ -238,6 +272,11 @@ export const copy = {
       email: 'or email',
     },
     footer: { wiki: 'LLM Wiki' },
+    notFound: {
+      title: 'Page not found',
+      p: 'The link may be broken, or the page may have moved.',
+      cta: 'Back to homepage',
+    },
     contactMessage: "Hi Kelvin, I'd like to learn more about AI automation.",
   },
 } as const;
