@@ -2,6 +2,8 @@
 
 Kelvin 的 AI 产品工作室站点。Astro 静态站，push 到 `main` 后由 GitHub Actions 部署到 GitHub Pages。
 
+提到 `main` 的 PR 会先跑 `.github/workflows/ci.yml`：`npm ci`、`npx astro check`、`npm run build`，只检查，不部署。
+
 ## 改内容
 
 - 首页文案（中英）全在 `src/i18n.ts`；结构在 `src/components/Home.astro`。
