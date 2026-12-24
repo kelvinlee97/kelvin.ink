@@ -8,13 +8,7 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const c = copy[lang];
 const cta = contactHref(c.contactMessage);
-const zh = lang === 'zh';
-const flow = [
-  { icon: 'camera', text: zh ? '消费者用 WhatsApp 发收据' : 'Consumer sends a receipt on WhatsApp' },
-  { icon: 'bot', text: zh ? 'AI 识别品牌与金额' : 'AI reads the brand and amount' },
-  { icon: 'approve', text: zh ? '员工一键审核' : 'Staff approve in one click' },
-  { icon: 'chat', text: zh ? '结果自动回复消费者' : 'Result goes back automatically' },
-] as const;
+const flowIcons = ['camera', 'bot', 'approve', 'chat'] as const;
 const whyIcons = ['server', 'layers', 'shield', 'talk'] as const;
 ---
 <Base lang={lang}>
@@ -34,7 +28,7 @@ const whyIcons = ['server', 'layers', 'shield', 'talk'] as const;
       <figure class="demo" aria-label={c.hero.demoLabel}>
         <div class="demo-top">
           <span class="dots"><i></i><i></i><i></i></span>
-          <span>{zh ? 'WhatsApp · AI 助理' : 'whatsapp · ai-assistant'}</span>
+          <span>{c.hero.demoTitle}</span>
         </div>
         <div class="demo-body">
           {c.hero.demo.map((m, i) => (
@@ -101,14 +95,14 @@ const whyIcons = ['server', 'layers', 'shield', 'talk'] as const;
           <p class="meta">{c.work.featured.kind}</p>
           <h3>{c.work.featured.name}</h3>
           <dl>
-            <dt>{zh ? '问题' : 'Problem'}</dt><dd>{c.work.featured.problem}</dd>
-            <dt>{zh ? '方案' : 'Solution'}</dt><dd>{c.work.featured.solution}</dd>
+            <dt>{c.work.featured.problemLabel}</dt><dd>{c.work.featured.problem}</dd>
+            <dt>{c.work.featured.solutionLabel}</dt><dd>{c.work.featured.solution}</dd>
           </dl>
           <ul class="chips">{c.work.featured.stack.map((s) => <li>{s}</li>)}</ul>
           <a class="link" href={c.work.featured.link}>{c.work.view} ClaimFlow <Icon name="arrow" size={16} /></a>
         </div>
         <ol class="flow">
-          {flow.map((f) => <li><span class="ico good"><Icon name={f.icon} size={18} /></span>{f.text}</li>)}
+          {c.work.featured.flow.map((text, i) => <li><span class="ico good"><Icon name={flowIcons[i]} size={18} /></span>{text}</li>)}
         </ol>
       </article>
       <div class="grid g3 mt">
