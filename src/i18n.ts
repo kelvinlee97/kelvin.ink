@@ -1,4 +1,4 @@
-// 首页全部文案。改字就改这里。
+// 首页和 404 页的全部文案。改字就改这里。
 
 // ClaimFlow 流程图里的一步。icon 必须是 src/components/Icon.astro 里已有的图标名。
 export type FlowIcon = 'camera' | 'bot' | 'approve' | 'chat';
@@ -140,6 +140,11 @@ export const copy = {
       email: '或发邮件',
     },
     footer: { wiki: 'LLM Wiki' },
+    notFound: {
+      title: '找不到这个页面',
+      p: '链接可能已经失效，或者页面已经搬走了。',
+      cta: '回到首页',
+    },
     contactMessage: '你好 Kelvin，我想了解一下 AI 自动化。',
   },
   en: {
@@ -267,6 +272,11 @@ export const copy = {
       email: 'or email',
     },
     footer: { wiki: 'LLM Wiki' },
+    notFound: {
+      title: 'Page not found',
+      p: 'The link may be broken, or the page may have moved.',
+      cta: 'Back to homepage',
+    },
     contactMessage: "Hi Kelvin, I'd like to learn more about AI automation.",
   },
 } as const;

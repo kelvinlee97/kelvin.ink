@@ -1,0 +1,61 @@
+---
+// GitHub Pages 对任何找不到的网址（不分语言和层级）都返回这一页，所以中英文放在同一页，各自带回对应的首页。
+import '@fontsource-variable/geist';
+import '@fontsource-variable/geist-mono';
+import '../styles/global.css';
+import { url, localePath, EMAIL, WIKI_URL, GITHUB_URL, type Lang } from '../config';
+import { copy } from '../i18n';
+
+const langs: Lang[] = ['en', 'zh'];
+const title = `${langs.map((l) => copy[l].notFound.title).join(' · ')} | kelvin.ink`;
+---
+<!doctype html>
+<html lang={copy.en.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#0a0d0b" />
+    <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={url('/apple-touch-icon.png')} />
+  </head>
+  <body class="nf-page">
+    <header class="bar">
+      <div class="wrap bar-in">
+        <a class="logo" href={localePath('en')}><span class="p">kelvin</span>.ink<span class="cursor" aria-hidden="true"></span></a>
+      </div>
+    </header>
+    <main class="hero nf">
+      <div class="wrap">
+        <h1>404</h1>
+        <div class="grid g2">
+          {langs.map((l) => (
+            <section class="card" lang={copy[l].htmlLang}>
+              <h2>{copy[l].notFound.title}</h2>
+              <p>{copy[l].notFound.p}</p>
+              <a class="btn" href={localePath(l)} hreflang={l}>{copy[l].notFound.cta}</a>
+            </section>
+          ))}
+        </div>
+      </div>
+    </main>
+    <footer>
+      <div class="wrap foot">
+        <span>© {new Date().getFullYear()} Kelvin · kelvin.ink</span>
+        <span><a href={`mailto:${EMAIL}`}>{EMAIL}</a> · <a href={WIKI_URL}>{copy.en.footer.wiki}</a> · <a href={GITHUB_URL}>GitHub</a></span>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .nf-page { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+  .nf { flex: 1; display: flex; align-items: center; }
+  .nf .wrap { width: 100%; }
+  .nf h1 { font-family: var(--mono); margin-bottom: 36px; }
+  .nf h2 { font-size: 24px; }
+  .nf .card p { margin: 6px 0 22px; }
+  /* 这一页没有底部浮动按钮，不用给它留位置 */
+  @media (max-width: 640px) { .foot { padding-bottom: 40px; } }
+</style>
