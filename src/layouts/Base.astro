@@ -113,7 +113,6 @@ const jsonLd = {
       <span>{c.nav.cta}</span>
     </a>
     <script is:inline>
-      // 投放追踪：记住 utm 参数，附在邮件主题末尾，并上报点击事件
       (function () {
         var p = new URLSearchParams(location.search), keys = ['utm_source', 'utm_medium', 'utm_campaign'];
         try {
@@ -140,7 +139,6 @@ const jsonLd = {
             if (window.fbq) window.fbq('track', 'Contact', { cta: where });
           });
         });
-        // 首屏的主按钮看不到时，才显示底部浮动按钮
         var hero = document.querySelector('[data-cta="hero"]'), fab = document.querySelector('.fab');
         if (hero && fab && 'IntersectionObserver' in window) {
           new IntersectionObserver(function (e) { fab.classList.toggle('show', !e[0].isIntersecting); }).observe(hero);

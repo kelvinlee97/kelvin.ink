@@ -1,4 +1,3 @@
-// 首页全部文案。改字就改这里。
 export const copy = {
   zh: {
     htmlLang: 'zh-CN',
