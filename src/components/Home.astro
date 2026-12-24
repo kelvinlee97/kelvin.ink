@@ -152,7 +152,10 @@ const whyIcons = ['server', 'layers', 'shield', 'talk'] as const;
           <article class="card lab">
             <h3>{p.name}</h3>
             <p>{p.p}</p>
-            <a class="btn btn-ghost" data-cta="waitlist" href={FORMS.waitlist || mailto(c.labs.subject(p.name))}>{c.labs.join}</a>
+            <div class="row">
+              {p.demo && <a class="btn" href={p.demo}>{c.labs.openDemo}</a>}
+              <a class="btn btn-ghost" data-cta="waitlist" href={FORMS.waitlist || mailto(c.labs.subject(p.name))}>{c.labs.join}</a>
+            </div>
           </article>
         ))}
       </div>

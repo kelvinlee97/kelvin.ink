@@ -7,6 +7,13 @@ export interface FlowStep {
   text: string;
 }
 
+// 孵化中的产品。demo 是公开演示的链接；不填就只显示候补按钮。
+export interface LabItem {
+  name: string;
+  p: string;
+  demo?: string;
+}
+
 export const copy = {
   zh: {
     htmlLang: 'zh-CN',
@@ -92,9 +99,10 @@ export const copy = {
       sub: '还在早期。加入候补名单，第一批免费试用：报名人数决定我先做哪个。',
       items: [
         { name: '不漏单 · AI 询价助理', p: '替中小商家自动接住每一条询价：即时回复、跟进提醒，不再漏单。' },
-        { name: '耳道实时监控', p: '接上可视挖耳勺，用手机实时看清耳道，安全挖耳。' },
-      ],
+        { name: '耳道实时监控', p: '接上可视挖耳勺，用手机实时看清耳道，安全挖耳。', demo: 'https://kelvinlee97.github.io/ear-cam/?lang=zh' },
+      ] satisfies readonly LabItem[],
       join: '加入候补',
+      openDemo: '打开在线演示',
       subject: (n: string) => `加入候补：${n}`,
     },
     process: {
@@ -218,9 +226,10 @@ export const copy = {
       sub: 'Early stage. Join a waitlist for free early access: signups decide what I build first.',
       items: [
         { name: 'Bulou · AI inquiry assistant', p: 'Catches every inquiry for small businesses: instant replies and follow-up reminders, so no deal slips through.' },
-        { name: 'Ear-cam · live ear view', p: 'Pair a camera ear pick with your phone and see your ear canal live, so cleaning is safe.' },
-      ],
+        { name: 'Ear-cam · live ear view', p: 'Pair a camera ear pick with your phone and see your ear canal live, so cleaning is safe.', demo: 'https://kelvinlee97.github.io/ear-cam/' },
+      ] satisfies readonly LabItem[],
       join: 'Join waitlist',
+      openDemo: 'Open live demo',
       subject: (n: string) => `Waitlist: ${n}`,
     },
     process: {
