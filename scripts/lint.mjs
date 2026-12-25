@@ -11,7 +11,16 @@ const files = execFileSync('git', ['ls-files', '-z', '--cached', '--others', '--
   .filter(Boolean);
 
 // 仓库是公开的：不放私人电话或 WhatsApp 号码
-const contact = [/\bwa\.me\//i, /api\.whatsapp\.com/i, /whatsapp\.com\/send/i, /\btel:\+?\d/i, /\+6[05][\s-]?\d[\d\s-]{6,}/, /\b01\d[\s-]?\d{3,4}[\s-]?\d{4}\b/];
+const contact = [
+  /\bwa\.(me|link)\//i,
+  /(api|chat)\.whatsapp\.com/i,
+  /whatsapp\.com\/send/i,
+  /whatsapp:\/\//i,
+  /\btel:\+?\d/i,
+  // 马新号码，允许空格、点、括号、横线分隔
+  /(?<![\d.])\+?6[05][\s().-]{0,3}(?:\d[\s().-]{0,2}){7,9}\d(?![\d.])/,
+  /(?<![\d.])01\d[\s().-]{0,3}\d{3,4}[\s().-]{0,2}\d{4}(?![\d.])/,
+];
 for (const file of files) {
   if (file === 'package-lock.json' || file === 'scripts/lint.mjs' || /\.(png|jpe?g|webp|ico|woff2?)$/.test(file)) continue;
   read(file).split('\n').forEach((line, i) => {
@@ -25,10 +34,22 @@ const astro = read('astro.config.mjs');
 if (!astro.includes("site: 'https://kelvin.ink'")) fail("astro.config.mjs 的 site 必须是 'https://kelvin.ink'");
 if (/\bbase\s*:/.test(astro)) fail('astro.config.mjs 不能设 base，否则根域名上资源 404');
 
-// 文案：只在 src/i18n.ts，中英结构一致，没有空字符串
-for (const file of files.filter((f) => f.endsWith('.astro'))) {
-  const code = read(file).replace(/\/\*[\s\S]*?\*\/|<!--[\s\S]*?-->|(^|\s)\/\/.*$/gm, '$1');
-  if (/\p{Script=Han}/u.test(code)) fail(`${file} 里有中文文案，移到 src/i18n.ts`);
+// 文案：只在 src/i18n.ts
+const strip = (code) => code.replace(/\/\*[\s\S]*?\*\/|<!--[\s\S]*?-->|(^|\s)\/\/.*$/gm, '$1');
+for (const file of files.filter((f) => /^src\/.*\.(astro|ts)$/.test(f) && f !== 'src/i18n.ts')) {
+  if (/\p{Script=Han}/u.test(strip(read(file)))) fail(`${file} 里有中文文案，移到 src/i18n.ts`);
+}
+// 模板里直接写死的英文。品牌名不算文案。旧 /en/ 跳转页没有文案可翻。
+const brand = /kelvin|\.ink|GitHub|WhatsApp/gi;
+for (const file of files.filter((f) => /^src\/(components|layouts)\/.*\.astro$/.test(f))) {
+  const template = strip(read(file)).replace(/^---[\s\S]*?\n---/, '').replace(/<(script|style)\b[\s\S]*?(<\/\1>|\/>)/g, '');
+  const literals = [
+    ...template.matchAll(/(?<![=-])>([^<>{}]+)(?=[<{])/g),
+    ...template.matchAll(/\s(?:alt|title|aria-label|placeholder)="([^"]*)"/g),
+  ];
+  for (const [, text] of literals) {
+    if (/\p{L}{2,}/u.test(text.replace(brand, ''))) fail(`${file} 里写死了文案“${text.trim()}”，移到 src/i18n.ts`);
+  }
 }
 const compare = (zh, en, path) => {
   if (typeof zh !== typeof en) return fail(`i18n ${path}: 中英类型不同或缺一边`);

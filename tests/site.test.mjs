@@ -49,13 +49,26 @@ for (const path of PAGES) {
       const { page, errors } = await open(path, width);
       const scroll = await page.evaluate(() => document.documentElement.scrollWidth);
       assert.ok(scroll <= width, `页面宽 ${scroll}px，超过视口 ${width}px`);
-      // .hero 是 overflow:hidden，被裁掉的内容不会撑宽页面，要逐个元素量
-      const clipped = await page.evaluate(() =>
-        [...document.querySelectorAll('h1, h2, h3, p, li, dt, dd, summary, .btn, .demo')]
-          .filter((el) => el.offsetWidth && el.getBoundingClientRect().right > innerWidth + 1)
-          .map((el) => `${el.tagName} ${el.textContent.trim().slice(0, 30)}`),
-      );
-      assert.deepEqual(clipped, [], '有内容超出视口右边');
+      // .hero 是 overflow:hidden，标题又可能 nowrap 溢出自己的盒子，所以量文字本身
+      const broken = await page.evaluate(() => {
+        const bad = [];
+        const demo = document.querySelector('.demo').getBoundingClientRect();
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        for (let node; (node = walker.nextNode()); ) {
+          const text = node.textContent.trim();
+          if (!text || node.parentElement.closest('script, style')) continue;
+          const range = document.createRange();
+          range.selectNodeContents(node);
+          for (const r of range.getClientRects()) {
+            if (!r.width) continue;
+            if (r.right > innerWidth + 1 || r.left < -1) bad.push(`超出视口: ${text.slice(0, 30)}`);
+            const onDemo = r.right > demo.left + 1 && r.left < demo.right - 1 && r.bottom > demo.top + 1 && r.top < demo.bottom - 1;
+            if (onDemo && node.parentElement.closest('.hero-copy')) bad.push(`压到对话示意: ${text.slice(0, 30)}`);
+          }
+        }
+        return bad;
+      });
+      assert.deepEqual(broken, []);
       if (width === 1440) {
         const demo = await page.locator('.demo').boundingBox();
         assert.ok(demo.width >= 360, `首屏对话示意被标题挤到 ${demo.width}px`);
@@ -102,16 +115,20 @@ for (const path of PAGES) {
     await page.close();
   });
 
-  test(`${path}：追踪 ID 为空时不请求第三方`, { skip: !(/ga4: ''/.test(config) && /metaPixel: ''/.test(config)) }, async () => {
+  test(`${path}：追踪 ID 为空时不加载对应脚本`, async () => {
     const { page, external } = await open(path);
-    assert.deepEqual(external, []);
+    const unset = (key) => new RegExp(`${key}: (''|"")`).test(config);
+    const banned = [unset('ga4') && 'googletagmanager.com', unset('metaPixel') && 'connect.facebook.net'].filter(Boolean);
+    assert.deepEqual(external.filter((url) => banned.some((host) => url.includes(host))), []);
+    if (banned.length === 2) assert.deepEqual(external, []);
     await page.close();
   });
 }
 
 test('切换两次语言，广告来源仍在邮件主题里且只出现一次', async () => {
   const { page } = await open('/?utm_source=a&utm_campaign=b');
-  const subject = async () => new URL(await page.locator('[data-cta="hero"]').getAttribute('href')).searchParams.get('subject');
+  // 填了表单链接后，部分按钮不再是 mailto
+  const subject = async () => new URL(await page.locator('[data-cta][href^="mailto:"]').first().getAttribute('href')).searchParams.get('subject');
   for (const next of ['/zh/', '/']) {
     await page.locator('a.lang').click();
     await page.waitForURL(origin + next);
