@@ -7,5 +7,5 @@ user-invocable: true
 Run everything from the repo root.
 
 1. Build: `npm ci && npm run build`, then `npm run preview`
-2. Use a workflow to find edge cases. Open the site in a browser and try to break your changes: 320px wide, `/` and `/zh/`, switching language twice, an ad link with `?utm_source=a&utm_campaign=b`, an old `/en/#faq` link
+2. Find edge cases. Open the site in a browser and try to break your changes: 320px wide, `/` and `/zh/`, switching language twice, an ad link with `?utm_source=a&utm_campaign=b`, an old `/en/#faq` link
 3. Say what you ran and what it showed. If it didn't build or start, give the error.
