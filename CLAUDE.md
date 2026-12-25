@@ -19,3 +19,11 @@ Kelvin 的 AI 产品工作室站点。Astro 静态站，push 到 `main` 后由 G
 ## 域名
 
 站点在 https://kelvin.ink （GitHub Pages 自定义域名，DNS 在 Namecheap）。`public/CNAME` 记录域名，Pages 设置里的 Custom domain 也要是 kelvin.ink。
+
+## Principles
+
+Read the matching file before changing that area, and update it in the same PR when a principle changes. Items under "To confirm" are not settled: ask Kelvin.
+
+- `docs/PRODUCT.md`: copy, calls to action, sections.
+- `docs/DESIGN.md`: styles, layout, motion.
+- `docs/SECURITY.md`: contact details, tracking, third-party scripts, deployment.
