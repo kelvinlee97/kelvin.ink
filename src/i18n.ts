@@ -15,6 +15,7 @@ export const copy = {
       secondary: '看真实案例',
       trust: ['服务马来西亚 / 新加坡', '中文 / 英文沟通', '按项目报价'],
       demoLabel: '示意：AI 助理在深夜接住一条询价',
+      demoTitle: 'WhatsApp · AI 助理',
       demo: [
         { who: 'in', text: '你好，冷气 1.5HP 安装多少钱？明天可以来吗？', time: '23:42' },
         { who: 'out', text: '您好！1.5HP 标准安装 RM 180 起，含 3 米铜管。明天上午 10 点和下午 3 点有空档，您想约哪个时段？', time: '23:42' },
@@ -63,6 +64,14 @@ export const copy = {
         kind: '马来西亚促销活动 · 收据审核平台',
         problem: '品牌做现金回扣活动时，员工要一张张手工核对消费者的收据，耗时又容易出错。',
         solution: '消费者直接用 WhatsApp 发送收据照片，AI 自动识别品牌和金额，员工在电脑上快速审核，结果自动回复给消费者，所有记录可随时查询。',
+        problemLabel: '问题',
+        solutionLabel: '方案',
+        flow: [
+          '消费者用 WhatsApp 发收据',
+          'AI 识别品牌与金额',
+          '员工一键审核',
+          '结果自动回复消费者',
+        ],
         stack: ['WhatsApp Cloud API', 'AI 识别', 'Next.js', 'Supabase'],
       },
       items: [
@@ -134,6 +143,7 @@ export const copy = {
       secondary: 'See real work',
       trust: ['Serving Malaysia / Singapore', 'English / Chinese', 'Fixed project quotes'],
       demoLabel: 'Example: the AI assistant catches a late-night inquiry',
+      demoTitle: 'whatsapp · ai-assistant',
       demo: [
         { who: 'in', text: 'Hi, how much to install a 1.5HP aircon? Can you come tomorrow?', time: '23:42' },
         { who: 'out', text: 'Hi! Standard 1.5HP installation starts at RM 180, including 3 m of copper piping. Tomorrow we have 10am or 3pm free. Which works for you?', time: '23:42' },
@@ -182,6 +192,14 @@ export const copy = {
         kind: 'Malaysian promotions · receipt review platform',
         problem: 'When brands run cashback promotions, staff check every consumer receipt by hand. Slow and error-prone.',
         solution: 'Consumers send a receipt photo on WhatsApp, AI identifies the brand and amount, staff review it quickly on screen, and results go back to the consumer automatically. Every record stays searchable.',
+        problemLabel: 'Problem',
+        solutionLabel: 'Solution',
+        flow: [
+          'Consumer sends a receipt on WhatsApp',
+          'AI reads the brand and amount',
+          'Staff approve in one click',
+          'Result goes back automatically',
+        ],
         stack: ['WhatsApp Cloud API', 'AI recognition', 'Next.js', 'Supabase'],
       },
       items: [
