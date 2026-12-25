@@ -15,6 +15,7 @@ export const copy = {
       secondary: '看真实案例',
       trust: ['服务马来西亚 / 新加坡', '中文 / 英文沟通', '按项目报价'],
       demoLabel: '示意：AI 助理在深夜接住一条询价',
+      demoApp: 'WhatsApp · AI 助理',
       demo: [
         { who: 'in', text: '你好，冷气 1.5HP 安装多少钱？明天可以来吗？', time: '23:42' },
         { who: 'out', text: '您好！1.5HP 标准安装 RM 180 起，含 3 米铜管。明天上午 10 点和下午 3 点有空档，您想约哪个时段？', time: '23:42' },
@@ -65,6 +66,14 @@ export const copy = {
         solution: '消费者直接用 WhatsApp 发送收据照片，AI 自动识别品牌和金额，员工在电脑上快速审核，结果自动回复给消费者，所有记录可随时查询。',
         stack: ['WhatsApp Cloud API', 'AI 识别', 'Next.js', 'Supabase'],
       },
+      problemLabel: '问题',
+      solutionLabel: '方案',
+      flow: [
+        '消费者用 WhatsApp 发收据',
+        'AI 识别品牌与金额',
+        '员工一键审核',
+        '结果自动回复消费者',
+      ],
       items: [
         { name: 'LLM Wiki', kind: '公开知识库', p: '把我读过的 AI 资料整理成可检索的中文知识库，持续更新。', link: 'https://wiki.kelvin.ink' },
         { name: 'Web2MD', kind: 'Chrome 插件', p: '一键把网页文章转成 Markdown，并逐项检查转换有没有遗漏。', link: 'https://github.com/kelvinlee97/web2md' },
@@ -134,6 +143,7 @@ export const copy = {
       secondary: 'See real work',
       trust: ['Serving Malaysia / Singapore', 'English / Chinese', 'Fixed project quotes'],
       demoLabel: 'Example: the AI assistant catches a late-night inquiry',
+      demoApp: 'whatsapp · ai-assistant',
       demo: [
         { who: 'in', text: 'Hi, how much to install a 1.5HP aircon? Can you come tomorrow?', time: '23:42' },
         { who: 'out', text: 'Hi! Standard 1.5HP installation starts at RM 180, including 3 m of copper piping. Tomorrow we have 10am or 3pm free. Which works for you?', time: '23:42' },
@@ -184,6 +194,14 @@ export const copy = {
         solution: 'Consumers send a receipt photo on WhatsApp, AI identifies the brand and amount, staff review it quickly on screen, and results go back to the consumer automatically. Every record stays searchable.',
         stack: ['WhatsApp Cloud API', 'AI recognition', 'Next.js', 'Supabase'],
       },
+      problemLabel: 'Problem',
+      solutionLabel: 'Solution',
+      flow: [
+        'Consumer sends a receipt on WhatsApp',
+        'AI reads the brand and amount',
+        'Staff approve in one click',
+        'Result goes back automatically',
+      ],
       items: [
         { name: 'LLM Wiki', kind: 'Public knowledge base', p: 'The AI material I read, organised into a searchable knowledge base (in Chinese), updated continuously.', link: 'https://wiki.kelvin.ink' },
         { name: 'Web2MD', kind: 'Chrome extension', p: 'Turns a web article into Markdown in one click, then checks nothing was lost.', link: 'https://github.com/kelvinlee97/web2md' },
