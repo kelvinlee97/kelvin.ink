@@ -2,6 +2,12 @@
 
 Kelvin 的 AI 产品工作室站点。Astro 静态站，push 到 `main` 后由 GitHub Actions 部署到 GitHub Pages。
 
+## 检查
+
+- 提交前跑 `npm run check`：`lint`（`astro check` + `scripts/lint.mjs`）和 `test`（构建后用浏览器跑 `tests/`）。提到 `main` 的 PR 由 `.github/workflows/check.yml` 跑同样的检查。
+- 检查挂了就修代码。规则本身要改，先问 Kelvin，不为了变绿去改 `scripts/lint.mjs`、`tests/` 或 workflow。
+- 机器判不了、仍要人看：有没有编造经历或承诺、设计审美、文案好坏、分享图画面是否过时。
+
 ## 改内容
 
 - 首页文案（中英）全在 `src/i18n.ts`；结构在 `src/components/Home.astro`。

@@ -5,11 +5,20 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "lint": "astro check && node scripts/lint.mjs",
+    "test": "astro build && node --test tests/*.test.mjs",
+    "check": "npm run lint && npm test",
+    "links": "node scripts/links.mjs"
   },
   "dependencies": {
     "@fontsource-variable/geist": "^5.3.1",
     "@fontsource-variable/geist-mono": "^5.3.1",
     "astro": "^7.5.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "playwright": "1.63.0",
+    "typescript": "6.0.3"
   }
 }
