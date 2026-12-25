@@ -105,7 +105,6 @@ const whyIcons = ['server', 'layers', 'shield', 'talk'] as const;
             <dt>{zh ? '方案' : 'Solution'}</dt><dd>{c.work.featured.solution}</dd>
           </dl>
           <ul class="chips">{c.work.featured.stack.map((s) => <li>{s}</li>)}</ul>
-          <a class="link" href={c.work.featured.link}>{c.work.view} ClaimFlow <Icon name="arrow" size={16} /></a>
         </div>
         <ol class="flow">
           {flow.map((f) => <li><span class="ico good"><Icon name={f.icon} size={18} /></span>{f.text}</li>)}

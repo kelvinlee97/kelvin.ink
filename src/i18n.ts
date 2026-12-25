@@ -64,7 +64,6 @@ export const copy = {
         problem: '品牌做现金回扣活动时，员工要一张张手工核对消费者的收据，耗时又容易出错。',
         solution: '消费者直接用 WhatsApp 发送收据照片，AI 自动识别品牌和金额，员工在电脑上快速审核，结果自动回复给消费者，所有记录可随时查询。',
         stack: ['WhatsApp Cloud API', 'AI 识别', 'Next.js', 'Supabase'],
-        link: 'https://github.com/kelvinlee97/ClaimFlow',
       },
       items: [
         { name: 'LLM Wiki', kind: '公开知识库', p: '把我读过的 AI 资料整理成可检索的中文知识库，持续更新。', link: 'https://wiki.kelvin.ink' },
@@ -184,7 +183,6 @@ export const copy = {
         problem: 'When brands run cashback promotions, staff check every consumer receipt by hand. Slow and error-prone.',
         solution: 'Consumers send a receipt photo on WhatsApp, AI identifies the brand and amount, staff review it quickly on screen, and results go back to the consumer automatically. Every record stays searchable.',
         stack: ['WhatsApp Cloud API', 'AI recognition', 'Next.js', 'Supabase'],
-        link: 'https://github.com/kelvinlee97/ClaimFlow',
       },
       items: [
         { name: 'LLM Wiki', kind: 'Public knowledge base', p: 'The AI material I read, organised into a searchable knowledge base (in Chinese), updated continuously.', link: 'https://wiki.kelvin.ink' },
