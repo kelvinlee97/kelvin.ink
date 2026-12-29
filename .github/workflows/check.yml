@@ -2,7 +2,7 @@ name: Check
 
 on:
   pull_request:
-    branches: [main, kelvin/project-thread-cz9hok]
+    branches: [main]
   workflow_dispatch:
 
 permissions:

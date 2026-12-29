@@ -123,10 +123,28 @@ for (const path of PAGES) {
     const hrefs = await page.locator('[data-cta]').evaluateAll((els) => els.map((a) => a.href));
     assert.ok(hrefs.length >= 5);
     for (const href of hrefs) assert.match(href, /^(mailto:hi@kelvin\.ink\?|https:\/\/(docs\.google\.com\/forms|forms\.gle)\/)/);
-    await page.evaluate(() => document.addEventListener('click', (e) => e.preventDefault(), true));
-    await page.locator('[data-cta="hero"]').click();
-    const events = await page.evaluate(() => window.dataLayer.filter((e) => e.event === 'cta_click'));
-    assert.deepEqual(events.map((e) => e.cta), ['hero']);
+    // 每个主按钮和咨询邮件链接都要带 data-cta，漏标就追踪不到
+    const untracked = await page
+      .locator('a.btn:not([href^="#"]), a.fab, a[href^="mailto:hi@kelvin.ink?"]')
+      .evaluateAll((els) => els.filter((a) => !a.dataset.cta).map((a) => a.outerHTML.slice(0, 80)));
+    assert.deepEqual(untracked, []);
+    // 逐个点击：dataLayer、GA4、Meta Pixel 三处都要收到
+    const { names, sent } = await page.evaluate(() => {
+      const sent = [];
+      window.gtag = (...args) => sent.push(['ga4', args[1], args[2].cta]);
+      window.fbq = (...args) => sent.push(['pixel', args[1], args[2].cta]);
+      document.addEventListener('click', (e) => e.preventDefault(), true);
+      window.dataLayer = [];
+      const els = [...document.querySelectorAll('[data-cta]')];
+      els.forEach((a) => a.click());
+      for (const e of window.dataLayer) if (e.event === 'cta_click') sent.push(['layer', e.event, e.cta]);
+      return { names: els.map((a) => a.dataset.cta), sent };
+    });
+    const got = (kind, event) => sent.filter((e) => e[0] === kind && e[1] === event).map((e) => e[2]);
+    assert.deepEqual(got('layer', 'cta_click'), names);
+    assert.deepEqual(got('ga4', 'generate_lead'), names);
+    assert.deepEqual(got('pixel', 'Contact'), names);
+    assert.ok(names.includes('hero') && names.includes('sticky'));
     await page.close();
   });
 
