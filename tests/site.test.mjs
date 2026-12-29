@@ -197,3 +197,12 @@ for (const width of [320, 1440]) {
     await page.close();
   });
 }
+
+test('中文首屏标题在 641px 以上保持两行，每句不折行', async () => {
+  for (const width of [768, 1440]) {
+    const { page } = await open('/zh/', width);
+    const rows = await page.locator('.hero h1 > span').evaluateAll((spans) => spans.map((s) => s.getClientRects().length));
+    assert.deepEqual(rows, [1, 1], `${width}px`);
+    await page.close();
+  }
+});
