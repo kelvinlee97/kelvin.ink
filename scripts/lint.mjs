@@ -48,7 +48,10 @@ const brand = /kelvin|\.ink|GitHub|WhatsApp/gi;
 for (const file of files.filter((f) => /^src\/(components|layouts)\/.*\.astro$/.test(f))) {
   const template = strip(read(file)).replace(/^---[\s\S]*?\n---/, '').replace(/<(script|style)\b[\s\S]*?(<\/\1>|\/>)/g, '');
   const literals = [
-    ...template.matchAll(/(?<![=-])>([^<>{}]+)(?=[<{])/g),
+    // 标签或表达式之后的裸文字
+    ...template.matchAll(/(?<![=-])[>}]([^<>{}="']+)(?=[<{])/g),
+    // 文字位置的表达式里写死的字符串，例如 {x ? 'Yes' : 'No'}
+    ...[...template.matchAll(/>\s*\{([^{}<]*)\}/g)].flatMap(([, expr]) => [...expr.matchAll(/(?:^|[?:&|]\s*)(['"`])([^'"`]*)\1/g)].map((m) => [m[0], m[2]])),
     ...template.matchAll(/\s(?:alt|title|aria-label|placeholder)="([^"]*)"/g),
   ];
   for (const [, text] of literals) {
@@ -64,6 +67,30 @@ const compare = (zh, en, path) => {
   }
 };
 compare(copy.zh, copy.en, 'copy');
+
+// 设计 craft floor 里能机械判断的部分：不加渐变文字、彩色发光阴影、emoji 图标
+for (const file of files.filter((f) => /^src\/.*\.(astro|css)$/.test(f))) {
+  const code = strip(read(file));
+  if (/background-clip\s*:\s*text|text-fill-color\s*:\s*transparent/.test(code)) fail(`${file} 用了渐变文字`);
+  for (const [, value] of code.matchAll(/(?:(?:box|text)-shadow\s*:|drop-shadow\()([^;}"]*)/g)) {
+    const rest = value.replace(/rgba?\(\s*0[\s,]+0[\s,]+0[^)]*\)|#000(000)?\b|var\(--ease\)/g, '');
+    if (/#[0-9a-f]{3}|var\(|rgb|hsl|oklch|color-mix|\b(red|green|blue|lime|cyan|magenta|yellow|orange|purple|pink|white)\b/i.test(rest)) {
+      fail(`${file} 的阴影带颜色“${value.trim()}”，只用黑色阴影`);
+    }
+  }
+}
+const emoji = /(?![©®™])\p{Extended_Pictographic}/u;
+for (const file of files.filter((f) => /^src\/.*\.astro$/.test(f))) {
+  if (emoji.test(read(file))) fail(`${file} 里有 emoji，图标用 src/components/Icon.astro`);
+}
+// 首屏对话示意模拟聊天内容，里面的 emoji 不是图标
+const noEmoji = (value, path) => {
+  if (path.startsWith('.hero.demo.')) return;
+  if (typeof value === 'string') { if (emoji.test(value)) fail(`i18n ${path}: 有 emoji`); }
+  else if (value && typeof value === 'object') for (const [k, v] of Object.entries(value)) noEmoji(v, `${path}.${k}`);
+};
+noEmoji(copy.zh, '');
+noEmoji(copy.en, '');
 
 // 广告来源只写进 mailto 主题。WhatsApp 时代留下的 text 参数不能再出现。
 const base = read('src/layouts/Base.astro');
