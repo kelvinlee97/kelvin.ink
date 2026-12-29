@@ -78,6 +78,21 @@ for (const path of PAGES) {
     });
   }
 
+  test(`${path}：语言、canonical、hreflang 和分享图对得上`, async () => {
+    const { page } = await open(path);
+    const lang = path === '/' ? 'en' : 'zh-CN';
+    const canonical = path === '/' ? 'https://kelvin.ink/' : 'https://kelvin.ink/zh/';
+    const og = path === '/' ? 'https://kelvin.ink/og-en.png' : 'https://kelvin.ink/og-zh.png';
+    assert.equal(await page.locator('html').getAttribute('lang'), lang);
+    assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), canonical);
+    assert.equal(await page.locator('link[hreflang="en"]').getAttribute('href'), 'https://kelvin.ink/');
+    assert.equal(await page.locator('link[hreflang="zh"]').getAttribute('href'), 'https://kelvin.ink/zh/');
+    assert.equal(await page.locator('link[hreflang="x-default"]').getAttribute('href'), 'https://kelvin.ink/');
+    assert.equal(await page.locator('meta[property="og:image"]').getAttribute('content'), og);
+    assert.equal(await page.locator('meta[name="twitter:image"]').getAttribute('content'), og);
+    await page.close();
+  });
+
   test(`${path}：站内链接和资源都存在`, async () => {
     const { page } = await open(path);
     const { urls, missing } = await page.evaluate(() => {
@@ -139,7 +154,17 @@ test('切换两次语言，广告来源仍在邮件主题里且只出现一次',
 });
 
 test('旧链接 /en/ 跳到 /，保留 utm 和锚点', async () => {
+  const html = readFileSync('dist/en/index.html', 'utf8');
+  assert.match(html, /noindex/);
+  assert.match(html, /rel="canonical" href="https:\/\/kelvin\.ink\/"/);
   const { page } = await open('/en/?utm_source=a#faq');
   await page.waitForURL(`${origin}/?utm_source=a#faq`);
   await page.close();
+});
+
+test('sitemap 只列出 / 和 /zh/', async () => {
+  const sitemap = readFileSync('dist/sitemap.xml', 'utf8');
+  assert.match(sitemap, /<loc>https:\/\/kelvin\.ink\/<\/loc>/);
+  assert.match(sitemap, /<loc>https:\/\/kelvin\.ink\/zh\/<\/loc>/);
+  assert.equal(sitemap.includes('/en/'), false);
 });

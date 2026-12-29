@@ -1,4 +1,4 @@
-// CLAUDE.md 里能机械判断的规则。改规则时两边一起改。
+// 能机械判断的站点规则。检查挂了就修代码；规则本身要改，先问 Kelvin。
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { copy } from '../src/i18n.ts';
@@ -33,6 +33,10 @@ if (read('public/CNAME').trim() !== 'kelvin.ink') fail('public/CNAME 必须是 k
 const astro = read('astro.config.mjs');
 if (!astro.includes("site: 'https://kelvin.ink'")) fail("astro.config.mjs 的 site 必须是 'https://kelvin.ink'");
 if (/\bbase\s*:/.test(astro)) fail('astro.config.mjs 不能设 base，否则根域名上资源 404');
+if (!/defaultLocale:\s*'en'/.test(astro)) fail("astro.config.mjs 的 defaultLocale 必须是 'en'");
+if (!read('src/config.ts').includes("SITE_URL = 'https://kelvin.ink'")) fail("src/config.ts 的 SITE_URL 必须是 'https://kelvin.ink'");
+if (!read('src/pages/index.astro').includes('lang="en"')) fail('src/pages/index.astro 必须是英文首页');
+if (!read('src/pages/zh/index.astro').includes('lang="zh"')) fail('src/pages/zh/index.astro 必须是中文首页');
 
 // 文案：只在 src/i18n.ts
 const strip = (code) => code.replace(/\/\*[\s\S]*?\*\/|<!--[\s\S]*?-->|(^|\s)\/\/.*$/gm, '$1');
@@ -61,7 +65,22 @@ const compare = (zh, en, path) => {
 };
 compare(copy.zh, copy.en, 'copy');
 
+// 广告来源只写进 mailto 主题。WhatsApp 时代留下的 text 参数不能再出现。
+const base = read('src/layouts/Base.astro');
+if (base.includes("protocol === 'mailto:' ? 'subject' : 'text'") || /:\s*'text'/.test(base)) {
+  fail('Base.astro 还在把 utm 写进 text 参数，只应附在 mailto 主题末尾');
+}
+if (!base.includes("a.protocol === 'mailto:'") || !base.includes("searchParams.has('subject')")) {
+  fail('Base.astro 必须只把 utm_source / utm_campaign 附在 mailto 主题末尾');
+}
+
+const sitemap = read('public/sitemap.xml');
+if (!sitemap.includes('<loc>https://kelvin.ink/</loc>')) fail('sitemap 必须列出 https://kelvin.ink/');
+if (!sitemap.includes('<loc>https://kelvin.ink/zh/</loc>')) fail('sitemap 必须列出 https://kelvin.ink/zh/');
+if (sitemap.includes('/en/')) fail('sitemap 不能列出 /en/，那个地址只会跳到 /');
+
 // 分享图：1200×630，og.html 里的主标题和网站一致
+if (files.includes('public/og.png')) fail('不要再用 public/og.png，英文用 og-en.png，中文用 og-zh.png');
 const og = read('scripts/og.html');
 for (const lang of ['en', 'zh']) {
   const png = readFileSync(`public/og-${lang}.png`);

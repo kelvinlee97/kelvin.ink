@@ -12,7 +12,7 @@ interface Props {
 const { lang } = Astro.props;
 const c = copy[lang];
 const altLang = lang === 'en' ? 'zh' : 'en';
-const canonical = new URL(lang === 'en' ? '/' : '/zh/', SITE_URL).href;
+const canonical = new URL(localePath(lang), SITE_URL).href;
 const ogImage = new URL(url(`/og-${lang}.png`), SITE_URL).href;
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -33,9 +33,9 @@ const jsonLd = {
     <title>{c.title}</title>
     <meta name="description" content={c.description} />
     <link rel="canonical" href={canonical} />
-    <link rel="alternate" hreflang="zh" href={new URL('/zh/', SITE_URL).href} />
-    <link rel="alternate" hreflang="en" href={new URL('/', SITE_URL).href} />
-    <link rel="alternate" hreflang="x-default" href={new URL('/', SITE_URL).href} />
+    <link rel="alternate" hreflang="zh" href={new URL(localePath('zh'), SITE_URL).href} />
+    <link rel="alternate" hreflang="en" href={new URL(localePath('en'), SITE_URL).href} />
+    <link rel="alternate" hreflang="x-default" href={new URL(localePath('en'), SITE_URL).href} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="kelvin.ink" />
     <meta property="og:locale" content={lang === 'zh' ? 'zh_CN' : 'en_US'} />
@@ -121,10 +121,12 @@ const jsonLd = {
         } catch (e) { var utm = null; }
         var tag = utm ? ' [' + [utm.utm_source, utm.utm_campaign].filter(Boolean).join(' / ') + ']' : '';
         document.querySelectorAll('[data-cta]').forEach(function (a) {
-          if (tag) {
+          if (tag && a.protocol === 'mailto:') {
             var u = new URL(a.href);
-            var k = u.protocol === 'mailto:' ? 'subject' : 'text';
-            if (u.searchParams.has(k)) { u.searchParams.set(k, u.searchParams.get(k) + tag); a.href = k === 'subject' ? u.toString().replace(/\+/g, '%20') : u.toString(); }
+            if (u.searchParams.has('subject')) {
+              u.searchParams.set('subject', u.searchParams.get('subject') + tag);
+              a.href = u.toString().replace(/\+/g, '%20');
+            }
           }
           a.addEventListener('click', function () {
             var where = a.getAttribute('data-cta');
