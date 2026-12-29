@@ -194,6 +194,8 @@ a.card:hover .link { text-decoration: underline; }
 .why-list dd { margin: 0; color: var(--dim); font-size: 15px; }
 
 .lab p { margin: 4px 0 22px; }
+.lab .row { align-items: center; column-gap: 20px; }
+.lab .link { margin: 0; padding: 0; min-height: 44px; }
 
 /* faq */
 .faq-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 64px; align-items: start; }

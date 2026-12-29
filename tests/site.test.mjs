@@ -186,3 +186,14 @@ test('sitemap 只列出 / 和 /zh/', async () => {
   assert.match(sitemap, /<loc>https:\/\/kelvin\.ink\/zh\/<\/loc>/);
   assert.equal(sitemap.includes('/en/'), false);
 });
+
+for (const width of [320, 1440]) {
+  test(`404 页 ${width}px：中英都有、能回首页、noindex、不溢出`, async () => {
+    const { page, errors } = await open('/404.html', width);
+    assert.equal(await page.locator('meta[name="robots"]').getAttribute('content'), 'noindex');
+    assert.deepEqual(await page.locator('main a').evaluateAll((els) => els.map((a) => a.getAttribute('href'))), ['/', '/zh/']);
+    assert.ok((await page.evaluate(() => document.documentElement.scrollWidth)) <= width);
+    assert.deepEqual(errors, []);
+    await page.close();
+  });
+}
