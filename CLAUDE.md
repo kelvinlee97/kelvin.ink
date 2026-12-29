@@ -11,6 +11,7 @@ Kelvin 的 AI 产品工作室站点。Astro 静态站，push 到 `main` 后由 G
 ## 改内容
 
 - 首页结构在 `src/components/Home.astro`。文案在 `src/i18n.ts`，邮箱和追踪 ID 在 `src/config.ts`。
+- 404 页面是 `src/pages/404.astro`。GitHub Pages 对所有找不到的网址都返回这一页，所以中英文放在同一页。
 - 不在网站或仓库里放 Kelvin 的私人电话或 WhatsApp 号码（仓库是公开的）。检查只认常见写法，提交前自己再看一遍。
 - 不替 Kelvin 编造经历、数据、客户案例或承诺；不确定的事实先问他。
 - 设计按 impeccable 的 craft floor：不加 eyebrow/kicker、渐变文字、emoji 图标、彩色发光阴影。图标用 `src/components/Icon.astro`。
