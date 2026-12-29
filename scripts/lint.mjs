@@ -18,8 +18,8 @@ const contact = [
   /whatsapp:\/\//i,
   /\btel:\+?\d/i,
   // 马新号码，允许空格、点、括号、横线分隔
-  /(?<![\d.])\+?6[05][\s().-]{0,3}(?:\d[\s().-]{0,2}){7,9}\d(?![\d.])/,
-  /(?<![\d.])01\d[\s().-]{0,3}\d{3,4}[\s().-]{0,2}\d{4}(?![\d.])/,
+  /(?<![\d.])\+?6[05][\s().-]{0,3}(?:\d[\s().-]{0,2}){7,9}\d(?!\d|\.\d)/,
+  /(?<![\d.])01\d[\s().-]{0,3}\d{3,4}[\s().-]{0,2}\d{4}(?!\d|\.\d)/,
 ];
 for (const file of files) {
   if (file === 'package-lock.json' || file === 'scripts/lint.mjs' || /\.(png|jpe?g|webp|ico|woff2?)$/.test(file)) continue;
@@ -47,9 +47,13 @@ for (const file of files.filter((f) => /^src\/.*\.(astro|ts)$/.test(f) && f !== 
 const brand = /kelvin|\.ink|GitHub|WhatsApp/gi;
 for (const file of files.filter((f) => /^src\/(components|layouts)\/.*\.astro$/.test(f))) {
   const template = strip(read(file)).replace(/^---[\s\S]*?\n---/, '').replace(/<(script|style)\b[\s\S]*?(<\/\1>|\/>)/g, '');
+  // 先去掉标签上的属性，免得把属性名当成文字
+  const attr = /\{(?:[^{}]|\{[^{}]*\})*\}/.source;
+  const tags = new RegExp(`<([A-Za-z][\\w.:-]*)(?:\\s+(?:[^\\s"'{}<>/=]+(?:=(?:"[^"]*"|'[^']*'|${attr}))?|${attr}))*\\s*(/?)>`, 'g');
   const literals = [
-    // 标签或表达式之后的裸文字
-    ...template.matchAll(/(?<![=-])[>}]([^<>{}="']+)(?=[<{])/g),
+    // 标签或表达式之后的裸文字。带分号的当作代码
+    ...template.replace(tags, '<$1$2>').matchAll(/(?:<\/?[\w.:-]*\/?>|\})([^<>{};]+)(?=[<{])/g),
+    ...template.matchAll(/\s(?:alt|title|aria-label|placeholder)="([^"]*)"/g),
     // 文字位置的表达式里写死的字符串，例如 {x ? 'Yes' : 'No'}
     ...[...template.matchAll(/>\s*\{([^{}<]*)\}/g)].flatMap(([, expr]) => [...expr.matchAll(/(?:^|[?:&|]\s*)(['"`])([^'"`]*)\1/g)].map((m) => [m[0], m[2]])),
     ...template.matchAll(/\s(?:alt|title|aria-label|placeholder)="([^"]*)"/g),
@@ -73,8 +77,10 @@ for (const file of files.filter((f) => /^src\/.*\.(astro|css)$/.test(f))) {
   const code = strip(read(file));
   if (/background-clip\s*:\s*text|text-fill-color\s*:\s*transparent/.test(code)) fail(`${file} 用了渐变文字`);
   for (const [, value] of code.matchAll(/(?:(?:box|text)-shadow\s*:|drop-shadow\()([^;}"]*)/g)) {
-    const rest = value.replace(/rgba?\(\s*0[\s,]+0[\s,]+0[^)]*\)|#000(000)?\b|var\(--ease\)/g, '');
-    if (/#[0-9a-f]{3}|var\(|rgb|hsl|oklch|color-mix|\b(red|green|blue|lime|cyan|magenta|yellow|orange|purple|pink|white)\b/i.test(rest)) {
+    // 先拿掉各种写法的黑色，剩下还有颜色就算彩色
+    const black = /#000(000)?[0-9a-f]{0,2}\b|(rgba?|hsla?|oklch|oklab|lch|lab)\(\s*0(deg|%)?[\s,]+0%?[\s,]+0%?(?![\d.])[^)]*\)|var\(--ease\)/gi;
+    const rest = value.replace(black, '');
+    if (/#[0-9a-f]{3}|var\(|rgb|hsl|oklch|color-mix|\b(red|green|blue|lime|cyan|magenta|yellow|orange|purple|pink|white|gold|violet|teal|aqua|indigo|crimson|coral|salmon)\b/i.test(rest)) {
       fail(`${file} 的阴影带颜色“${value.trim()}”，只用黑色阴影`);
     }
   }
