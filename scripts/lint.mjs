@@ -1,6 +1,7 @@
 // 能机械判断的站点规则。检查挂了就修代码；规则本身要改，先问 Kelvin。
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
+import { parse } from '@astrojs/compiler-rs';
 import { copy } from '../src/i18n.ts';
 
 const errors = [];
@@ -43,22 +44,40 @@ const strip = (code) => code.replace(/\/\*[\s\S]*?\*\/|<!--[\s\S]*?-->|(^|\s)\/\
 for (const file of files.filter((f) => /^src\/.*\.(astro|ts)$/.test(f) && f !== 'src/i18n.ts')) {
   if (/\p{Script=Han}/u.test(strip(read(file)))) fail(`${file} 里有中文文案，移到 src/i18n.ts`);
 }
-// 模板里直接写死的英文。品牌名不算文案。旧 /en/ 跳转页没有文案可翻。
+// 模板里直接写死的英文。用 Astro 解析器读语法树，不靠正则猜哪里是文字。
+// 品牌名不算文案。旧 /en/ 跳转页没有文案可翻。
 const brand = /kelvin|\.ink|GitHub|WhatsApp/gi;
-for (const file of files.filter((f) => /^src\/(components|layouts)\/.*\.astro$/.test(f))) {
-  const template = strip(read(file)).replace(/^---[\s\S]*?\n---/, '').replace(/<(script|style)\b[\s\S]*?(<\/\1>|\/>)/g, '');
-  // 先去掉标签上的属性，免得把属性名当成文字
-  const attr = /\{(?:[^{}]|\{[^{}]*\})*\}/.source;
-  const tags = new RegExp(`<([A-Za-z][\\w.:-]*)(?:\\s+(?:[^\\s"'{}<>/=]+(?:=(?:"[^"]*"|'[^']*'|${attr}))?|${attr}))*\\s*(/?)>`, 'g');
-  const literals = [
-    // 标签或表达式之后的裸文字。带分号的当作代码
-    ...template.replace(tags, '<$1$2>').matchAll(/(?:<\/?[\w.:-]*\/?>|\})([^<>{};]+)(?=[<{])/g),
-    ...template.matchAll(/\s(?:alt|title|aria-label|placeholder)="([^"]*)"/g),
-    // 文字位置的表达式里写死的字符串，例如 {x ? 'Yes' : 'No'}
-    ...[...template.matchAll(/>\s*\{([^{}<]*)\}/g)].flatMap(([, expr]) => [...expr.matchAll(/(?:^|[?:&|]\s*)(['"`])([^'"`]*)\1/g)].map((m) => [m[0], m[2]])),
-    ...template.matchAll(/\s(?:alt|title|aria-label|placeholder)="([^"]*)"/g),
-  ];
-  for (const [, text] of literals) {
+const textAttrs = new Set(['alt', 'title', 'aria-label', 'placeholder']);
+// 表达式里会显示到页面上的字符串。条件、函数参数、对象键不算。
+const shown = (e) => {
+  if (!e) return [];
+  if (e.type === 'Literal') return typeof e.value === 'string' ? [e.value] : [];
+  if (e.type === 'TemplateLiteral') return [...e.quasis.map((q) => q.value.cooked), ...e.expressions.flatMap(shown)];
+  if (e.type === 'ConditionalExpression') return [...shown(e.consequent), ...shown(e.alternate)];
+  if (e.type === 'LogicalExpression' || (e.type === 'BinaryExpression' && e.operator === '+')) return [...shown(e.left), ...shown(e.right)];
+  if (e.type === 'ArrayExpression') return e.elements.flatMap(shown);
+  if (e.type === 'ParenthesizedExpression') return shown(e.expression);
+  return [];
+};
+const literals = (node, found = []) => {
+  if (Array.isArray(node)) node.forEach((n) => literals(n, found));
+  else if (node && typeof node === 'object') {
+    if (node.type === 'JSXElement' && ['script', 'style'].includes(node.openingElement.name.name)) return found;
+    if (node.type === 'JSXText') found.push(node.value.replace(/&#?\w+;/g, ' '));
+    if (node.type === 'JSXElement' || node.type === 'JSXFragment') {
+      for (const child of node.children) if (child.type === 'JSXExpressionContainer') found.push(...shown(child.expression));
+    }
+    if (node.type === 'JSXAttribute' && textAttrs.has(node.name.name)) {
+      found.push(...shown(node.value?.type === 'JSXExpressionContainer' ? node.value.expression : node.value));
+    }
+    Object.values(node).forEach((n) => literals(n, found));
+  }
+  return found;
+};
+for (const file of files.filter((f) => /^src\/(components|layouts|pages)\/.*\.astro$/.test(f) && f !== 'src/pages/en/index.astro')) {
+  const { ast, diagnostics } = await parse(read(file));
+  if (diagnostics?.length) fail(`${file} 解析失败：${diagnostics[0].text ?? diagnostics[0].message}`);
+  for (const text of literals(ast.body)) {
     if (/\p{L}{2,}/u.test(text.replace(brand, ''))) fail(`${file} 里写死了文案“${text.trim()}”，移到 src/i18n.ts`);
   }
 }
